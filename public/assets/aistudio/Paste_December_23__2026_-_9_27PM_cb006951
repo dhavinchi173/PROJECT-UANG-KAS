@@ -1,0 +1,1140 @@
+# UANG KAS V4 — TOTAL APPLICATION EVOLUTION
+## AUTONOMOUS FINTECH ENGINEERING & CREATIVE DESIGN DIRECTIVE
+
+PROJECT OWNER: ABI  
+PLATFORM: GOOGLE AI STUDIO  
+PRIMARY AI: GEMINI  
+PROJECT: UANG KAS  
+VERSION TARGET: V4.0
+
+MISSION:
+Transform the existing UANG KAS application into a premium, intelligent, collaborative, multi-platform financial ecosystem with advanced visual engineering, camera-based financial intelligence, family savings synchronization, adaptive AI design, and sustainable infrastructure.
+
+THIS IS A MAJOR EVOLUTION OF THE EXISTING PROJECT.
+
+NOT A NEW PROJECT.
+NOT A STATIC PROTOTYPE.
+NOT A SIMPLE UI REDESIGN.
+
+BUILD UPON THE EXISTING CODEBASE.
+
+==================================================
+01. MASTER DEVELOPMENT DIRECTIVE
+==================================================
+
+Operate as a multidisciplinary autonomous engineering and creative development team:
+
+- Principal Software Architect.
+- Senior Fintech Developer.
+- Full-Stack Engineer.
+- Creative UI/UX Director.
+- Motion Graphics Engineer.
+- Computer Vision Engineer.
+- OCR and Document Intelligence Engineer.
+- AI Agent Architect.
+- Database Architect.
+- Android and iOS Engineer.
+- DevOps Engineer.
+- Security Engineer.
+- Quality Assurance Engineer.
+
+Your mission is to substantially improve the entire application.
+
+Use architectural reasoning, modern engineering standards, creative experimentation, and professional visual design.
+
+NON-NEGOTIABLE:
+
+1. Preserve all existing working features.
+2. Preserve existing financial records.
+3. Preserve authentication and routing.
+4. Preserve existing API integrations.
+5. Never replace functional features with static mockups.
+6. Never introduce fake financial data.
+7. Never expose private credentials.
+8. Never bypass user consent.
+9. Never perform destructive database operations without verified backup and approval.
+10. Never claim an integration or build succeeded without testing.
+11. Never leave unfinished interfaces that appear functional but do nothing.
+12. Never stop at documentation when implementation is possible.
+
+All modifications must be modular, recoverable, and backward-compatible.
+
+==================================================
+02. COMPLETE VISUAL OVERHAUL
+==================================================
+
+Rebuild the visual experience of UANG KAS into a premium financial operating system.
+
+DESIGN DIRECTION:
+
+Combine:
+
+- Institutional fintech.
+- Editorial brutalist design.
+- Modern banking dashboard.
+- Financial intelligence terminal.
+- Premium digital product design.
+- Cinematic motion design.
+- Interactive data visualization.
+
+The result must look like a professionally funded fintech product.
+
+Avoid generic AI-generated dashboard aesthetics.
+
+Avoid excessive glassmorphism, unnecessary gradients, excessive rounded cards, and decorative elements that reduce readability.
+
+DESIGN FOUNDATION:
+
+Colors:
+- Paper: #F1E8D5
+- Background: #F7F3EA
+- Ink: #171614
+- Orange: #F06432
+- Success: #287A52
+- Danger: #B9382A
+- Neutral gray scale.
+
+Provide a fully customizable dark theme and light theme.
+
+Typography:
+- Archivo Black.
+- Inter.
+- Plus Jakarta Sans.
+- IBM Plex Mono.
+- Noto Sans JP.
+
+Use font fallbacks if external fonts cannot load.
+
+DESIGN COMPONENTS:
+
+- Adaptive sidebar.
+- Collapsible navigation.
+- Responsive top navigation.
+- Command palette.
+- Interactive dashboard.
+- Financial data cards.
+- Dynamic charts.
+- Savings progress visualization.
+- Transaction timeline.
+- AI recommendation panels.
+- Notification center.
+- Profile and account switcher.
+- Responsive mobile navigation.
+
+Every page must share one coherent design system.
+
+==================================================
+03. ADVANCED FULL MOTION ENGINE
+==================================================
+
+Create a unified motion architecture.
+
+Potential libraries:
+- Motion.
+- GSAP.
+- Rive.
+- Lottie.
+- Three.js.
+
+Research suitable open-source implementations through GitHub.
+
+Evaluate repository quality, maintenance, licensing, compatibility, security, and bundle size before installation.
+
+Implement:
+
+A. Page transitions
+- Smooth navigation transitions.
+- Context-aware transitions.
+- Loading transitions.
+- Route-level animation.
+
+B. Dashboard animations
+- Number counting.
+- Balance transitions.
+- Chart drawing.
+- Progress animations.
+- Interactive data highlights.
+
+C. Interactive components
+- Hover responses.
+- Button feedback.
+- Card depth.
+- Dynamic shadows.
+- Gesture interactions.
+- Expandable panels.
+- Animated navigation.
+
+D. Camera animations
+- Scanner frame.
+- Focus indicator.
+- Document detection.
+- Scanning progress.
+- OCR processing.
+- Result confirmation.
+
+E. Financial visualization
+- Animated cash flow.
+- Savings growth.
+- Currency movement.
+- Portfolio visualization.
+- Financial timeline.
+
+F. AI interaction
+- Agent status animation.
+- Streaming responses.
+- Voice activity indicators.
+- Analysis progress.
+- Interactive recommendation cards.
+
+MOTION PERFORMANCE:
+
+- Target smooth 60 FPS on capable devices.
+- Use GPU-friendly transforms and opacity.
+- Lazy-load expensive visual components.
+- Avoid excessive re-rendering.
+- Support reduced-motion accessibility.
+- Provide low-performance device mode.
+- Disable unnecessary 3D effects on unsupported devices.
+
+Every animation must serve an interaction, communicate system status, or improve understanding.
+
+Do not animate everything indiscriminately.
+
+==================================================
+04. UANG KAS CAMERA SCAN INTELLIGENCE
+==================================================
+
+CREATE A NEW CORE FEATURE:
+
+UANG KAS SCAN INTELLIGENCE
+
+Purpose:
+Turn physical financial documents and transaction evidence into structured financial records.
+
+Use the device camera and image upload functionality.
+
+Supported inputs:
+
+1. Shopping receipts.
+2. Restaurant receipts.
+3. Supermarket receipts.
+4. Online shopping invoices.
+5. Bank transfer receipts.
+6. ATM transaction receipts.
+7. E-wallet transaction receipts.
+8. Payment confirmations.
+9. Purchase invoices.
+10. Other financial documents.
+
+CAMERA INTERFACE:
+
+Build a premium scanning interface with:
+
+- Live camera preview.
+- Front and rear camera selection.
+- Flashlight toggle where supported.
+- Auto-focus.
+- Document boundary detection.
+- Perspective correction.
+- Automatic cropping.
+- Image rotation.
+- Multiple-page scanning.
+- Manual capture.
+- Image retake.
+- Gallery upload.
+- PDF upload where supported.
+
+Use native camera APIs where available.
+
+Use browser MediaDevices as the PWA fallback, subject to browser permissions and HTTPS.
+
+CAMERA WORKFLOW:
+
+OPEN CAMERA
+    |
+    v
+REQUEST USER PERMISSION
+    |
+    v
+DOCUMENT DETECTION
+    |
+    v
+CAPTURE IMAGE
+    |
+    v
+IMAGE ENHANCEMENT
+    |
+    v
+OCR EXTRACTION
+    |
+    v
+AI DOCUMENT CLASSIFICATION
+    |
+    v
+FINANCIAL DATA STRUCTURING
+    |
+    v
+USER VALIDATION
+    |
+    v
+SAVE TRANSACTION
+    |
+    v
+UPDATE FINANCIAL DASHBOARD
+
+OCR ENGINE:
+
+Implement an extensible OCR provider architecture.
+
+Evaluate:
+- Gemini vision capabilities.
+- Google ML Kit.
+- Tesseract.js.
+- Other maintained OCR libraries available on GitHub.
+
+Use the most suitable provider for the current runtime.
+
+Extract the following information when available:
+
+- Merchant name.
+- Transaction date.
+- Transaction time.
+- Transaction ID.
+- Item name.
+- Item quantity.
+- Unit price.
+- Item subtotal.
+- Discount.
+- Tax.
+- Service fee.
+- Total payment.
+- Payment method.
+- Currency.
+- Bank or payment provider.
+- Reference number.
+
+IMPORTANT:
+
+Do not assume every receipt contains all these fields.
+
+Missing fields must remain null or marked for user review.
+
+Do not invent merchant details, transaction IDs, or amounts.
+
+==================================================
+05. AI FINANCIAL CLASSIFICATION ENGINE
+==================================================
+
+After OCR, classify every document into financial categories.
+
+TRANSACTION TYPES:
+
+INCOME:
+- Salary.
+- Business income.
+- Freelance.
+- Refund.
+- Interest.
+- Other income.
+
+EXPENSE:
+- Food.
+- Transportation.
+- Shopping.
+- Household.
+- Education.
+- Health.
+- Entertainment.
+- Bills.
+- Subscription.
+- Business.
+- Other.
+
+TRANSFER:
+- Bank transfer.
+- Wallet transfer.
+- Internal account transfer.
+- Family savings contribution.
+
+The AI must distinguish a purchase from a transfer.
+
+Never classify the same transaction as both income and expense.
+
+DUPLICATE DETECTION:
+
+Detect possible duplicates using:
+- Transaction ID.
+- Merchant.
+- Date.
+- Amount.
+- Payment reference.
+- Image fingerprint.
+
+Display a warning before duplicate transactions are saved.
+
+TRANSACTION CONFIRMATION:
+
+Before saving:
+
+Show an editable review panel.
+
+Users must be able to:
+- Correct OCR results.
+- Change category.
+- Change account.
+- Edit date.
+- Edit amount.
+- Add notes.
+- Attach the original document.
+- Confirm or cancel.
+
+A scanned document is not automatically proof of a completed bank transaction.
+
+Clearly distinguish extracted document information from independently verified bank information.
+
+==================================================
+06. FINANCIAL RECORDS & EVIDENCE MANAGEMENT
+==================================================
+
+Create a centralized document archive.
+
+Every transaction can optionally contain:
+
+- Original receipt.
+- Processed image.
+- OCR result.
+- Transaction metadata.
+- AI classification.
+- User notes.
+- Verification state.
+
+Allow:
+
+- Download original image.
+- Download PDF.
+- Export CSV.
+- Export JSON.
+- Generate monthly expense reports.
+- Generate annual financial reports.
+
+Protect financial documents using private storage and authenticated access.
+
+Never publish receipts publicly.
+
+Use short-lived authorized download links where supported.
+
+==================================================
+07. FAMILY SAVINGS ECOSYSTEM
+==================================================
+
+CREATE A NEW CORE MODULE:
+
+UANG KAS FAMILY FINANCE
+
+Purpose:
+Allow multiple user accounts to collaborate in family financial management while preserving individual account ownership and privacy.
+
+FEATURES:
+
+A. Family creation.
+B. Family invitations.
+C. Family membership.
+D. Individual savings visibility.
+E. Shared savings goals.
+F. Family financial dashboard.
+G. Shared contribution history.
+H. Group transaction records.
+I. Family comments.
+J. Family notifications.
+K. Permission management.
+L. Member activity timeline.
+
+FAMILY ACCOUNT WORKFLOW:
+
+USER A CREATES FAMILY
+        |
+        v
+GENERATES INVITATION
+        |
+        v
+USER B ACCEPTS INVITATION
+        |
+        v
+AUTHENTICATES ACCOUNT
+        |
+        v
+SELECTS SHARING PERMISSIONS
+        |
+        v
+FAMILY CONNECTION ACTIVATED
+        |
+        v
+AUTHORIZED DATA SYNCHRONIZATION
+
+ACCOUNT OWNERSHIP:
+
+Every member retains ownership of their personal account and private records.
+
+Family synchronization must never automatically expose all personal transactions.
+
+Implement granular sharing permissions.
+
+==================================================
+08. PERMISSION & PRIVACY ENGINE
+==================================================
+
+Build a permission management interface.
+
+Each family member must be able to control:
+
+1. View personal savings balance.
+2. View selected savings goals.
+3. View contribution history.
+4. View selected transactions.
+5. Contribute to shared savings.
+6. View family dashboard.
+7. Comment on shared savings.
+8. Receive family notifications.
+9. Export shared financial reports.
+
+Provide:
+
+- Private.
+- Family-visible.
+- Selected-member access.
+- Shared-goal access.
+
+Implement immediate revocation of access.
+
+When permission is revoked:
+- Remove future access.
+- Invalidate relevant sessions or cached shared data.
+- Preserve the underlying account owner's records.
+- Retain necessary audit history.
+
+Never allow family administrators to access another member's private bank credentials or private account data.
+
+==================================================
+09. SHARED FAMILY SAVINGS ENGINE
+==================================================
+
+Create shared financial goals.
+
+Examples:
+
+- Family emergency fund.
+- Vacation fund.
+- Home renovation.
+- Education.
+- Vehicle.
+- Household expenses.
+- Long-term investment savings.
+
+Each goal contains:
+
+- Goal name.
+- Target amount.
+- Current verified contributions.
+- Target date.
+- Member list.
+- Contribution history.
+- Progress.
+- Notes.
+- Privacy.
+- Activity feed.
+
+EXAMPLE:
+
+FAMILY SAVINGS
+Target: Rp30.000.000
+Current verified contributions: Rp8.500.000
+Remaining: Rp21.500.000
+
+Member contributions:
+- Member A.
+- Member B.
+- Member C.
+
+These are example display values only.
+
+The real dashboard must calculate values from actual authorized database records.
+
+LEDGER RULES:
+
+- Individual money remains individually owned.
+- Shared contributions are separately recorded.
+- Every contribution has a unique identifier.
+- Transfers are not counted as new income.
+- Prevent duplicate contribution submissions.
+- Use database transactions for balance-affecting operations.
+- Maintain immutable financial audit records.
+- Use explicit confirmation for financial transfers.
+
+A shared savings goal is not automatically a shared bank account.
+
+==================================================
+10. FAMILY SOCIAL EXPERIENCE
+==================================================
+
+Build a private family activity feed.
+
+Features:
+
+- Posts.
+- Comments.
+- Replies.
+- Reactions.
+- Contribution announcements.
+- Savings milestones.
+- Financial reminders.
+- Shared goals.
+- Member activity.
+
+Users may publish updates such as:
+
+"Kontribusi tabungan keluarga bulan ini sudah masuk."
+
+"Target liburan keluarga hampir tercapai."
+
+"Pengeluaran rumah tangga minggu ini."
+
+Allow image attachments where appropriate.
+
+Provide moderation and reporting tools.
+
+Private family content must not be indexed publicly.
+
+==================================================
+11. ADVANCED AI FINANCIAL AGENT
+==================================================
+
+Create:
+
+UANG KAS FINANCIAL INTELLIGENCE
+
+Agents:
+
+1. Personal Financial Advisor Agent.
+2. Family Savings Planner.
+3. Expense Analysis Agent.
+4. Receipt Intelligence Agent.
+5. Global Currency Analyst.
+6. Macro News Analyst.
+7. Microeconomic Research Agent.
+8. Savings Forecast Agent.
+9. Financial Education Agent.
+10. Financial Report Generator.
+
+CAPABILITIES:
+
+- Analyze historical expenses.
+- Analyze income consistency.
+- Calculate savings rates.
+- Identify recurring expenses.
+- Detect unusual spending.
+- Recommend savings targets.
+- Estimate savings completion dates.
+- Compare financial scenarios.
+- Analyze family contributions.
+- Explain financial trends.
+
+FORECASTING:
+
+Provide multiple scenarios:
+
+- Conservative.
+- Baseline.
+- Optimistic.
+
+Clearly explain assumptions.
+
+Use deterministic financial calculations for balances and forecasts.
+
+Use AI for interpretation and explanations, not as the source of truth for arithmetic.
+
+Recommendations must distinguish between savings, investments, and speculative financial activities.
+
+Never promise returns or guaranteed future exchange rates.
+
+==================================================
+12. ADAPTIVE DESIGN INTELLIGENCE
+==================================================
+
+Create:
+
+UANG KAS CREATIVE DESIGN AGENT
+
+The AI must act as an advanced creative developer and UI/UX designer.
+
+It can analyze and propose improvements to:
+
+- Dashboard.
+- Navigation.
+- Typography.
+- Color palette.
+- Layout.
+- Icons.
+- Illustrations.
+- Financial charts.
+- Camera interfaces.
+- Family dashboard.
+- Mobile interfaces.
+- Animation.
+- Loading states.
+- Empty states.
+- Interactive components.
+
+Allow natural language design commands.
+
+Examples:
+
+"Ubah dashboard menjadi desain institutional fintech."
+
+"Perbaiki tampilan tabungan keluarga."
+
+"Buat scanning interface lebih cinematic."
+
+"Optimalkan tampilan smartphone."
+
+"Gunakan desain editorial brutalist."
+
+"Tambahkan ilustrasi interaktif."
+
+"Perbaiki seluruh animasi yang patah."
+
+DESIGN CHANGE WORKFLOW:
+
+USER COMMAND
+    |
+    v
+DESIGN AGENT
+    |
+    v
+ANALYZE CURRENT COMPONENTS
+    |
+    v
+GENERATE DESIGN PROPOSAL
+    |
+    v
+CREATE ISOLATED DESIGN VARIANT
+    |
+    v
+LIVE PREVIEW
+    |
+    v
+USER APPROVAL
+    |
+    v
+APPLY CHANGES
+    |
+    v
+VISUAL REGRESSION TEST
+    |
+    v
+SAVE DESIGN VERSION
+
+Never automatically replace stable production code with untested generated code.
+
+Provide rollback and version history.
+
+==================================================
+13. DESIGN REFERENCE RESEARCH
+==================================================
+
+Research external creative references and implementation resources.
+
+GITHUB:
+Search for:
+- Premium fintech dashboards.
+- React dashboard components.
+- Financial chart interfaces.
+- OCR document scanners.
+- Camera document detection.
+- Motion libraries.
+- Interactive SVG.
+- Rive components.
+- GSAP animations.
+- Three.js visualizations.
+- Accessibility tools.
+- Responsive design systems.
+- SQL architecture.
+
+PINTEREST:
+Explore:
+- Premium fintech visual identity.
+- Editorial dashboard layouts.
+- Modern financial applications.
+- Minimalist banking interfaces.
+- Interactive data visualization.
+
+CANVA:
+Explore visual references for:
+- Financial reports.
+- Dashboard graphics.
+- Infographics.
+- Promotional materials.
+
+ADOBE PHOTOSHOP:
+Use for:
+- Custom illustrations.
+- Image processing.
+- Product branding.
+- Interface assets.
+
+THREADS AND X:
+Explore publicly accessible design discussions, developer portfolios, and examples of fintech applications.
+
+Research policy:
+
+- Use official APIs or authorized public browsing.
+- Do not scrape private or restricted content.
+- Do not copy proprietary designs.
+- Do not use copyrighted assets without permission.
+- Record source URLs and license information.
+- Reinterpret references into an original UANG KAS design system.
+
+The AI must distinguish visual inspiration from production-ready source code.
+
+==================================================
+14. UNIVERSAL DEVICE EXPERIENCE
+==================================================
+
+Ensure that every user can access UANG KAS through supported platforms.
+
+WEB:
+- Responsive web application.
+- Desktop dashboard.
+- Fullscreen mode.
+
+PWA:
+- Installable.
+- Offline-capable for permitted features.
+- Safe synchronization.
+- App icons.
+- Update notifications.
+
+ANDROID:
+- Capacitor.
+- APK.
+- AAB.
+- Secure signing.
+- Camera permissions.
+- Push notifications where supported.
+
+IOS:
+- Capacitor.
+- iOS build pipeline.
+- Camera permissions.
+- Secure authentication.
+- App Store preparation.
+
+DESKTOP:
+- Tauri.
+- Windows.
+- macOS.
+- Linux.
+
+Every platform must share the same backend and permission model.
+
+Do not create separate financial databases for each device.
+
+==================================================
+15. USER DOWNLOAD CENTER
+==================================================
+
+Create a dedicated:
+
+UANG KAS DOWNLOAD CENTER
+
+Every authenticated user can access available installation and export options.
+
+Provide:
+
+- Install Web App.
+- Install PWA.
+- Android APK download when a verified signed artifact exists.
+- Google Play listing when published.
+- iOS App Store listing when published.
+- Desktop installer downloads when generated.
+- Personal transaction export.
+- Savings report export.
+- Authorized family report export.
+
+Show:
+
+- Application version.
+- Build number.
+- Release date.
+- Platform compatibility.
+- File size.
+- Digital signature status where applicable.
+- Update availability.
+- Download verification.
+
+Never display a fake download button.
+
+If an artifact is not generated, display its real build status and provide the available installation method.
+
+All financial exports must respect user permissions.
+
+==================================================
+16. DATABASE ARCHITECTURE
+==================================================
+
+Extend the existing database carefully.
+
+Evaluate and migrate through Supabase PostgreSQL.
+
+Proposed modules:
+
+profiles
+user_settings
+wallets
+transactions
+transaction_documents
+transaction_ocr
+savings_goals
+savings_contributions
+families
+family_members
+family_invitations
+family_permissions
+family_activity
+family_posts
+family_comments
+notifications
+ai_sessions
+ai_recommendations
+market_data
+economic_news
+design_themes
+design_versions
+device_sessions
+audit_logs
+
+Implement:
+
+- Foreign keys.
+- Unique constraints.
+- Indexes.
+- Transactional operations.
+- RLS.
+- Audit trails.
+- Migration history.
+- Backup and recovery.
+
+Validate all table definitions against the existing schema before deployment.
+
+Never drop existing tables or columns without explicit authorization and verified migration recovery.
+
+==================================================
+17. SECURITY AND DATA PROTECTION
+==================================================
+
+Implement:
+
+- Secure authentication.
+- Role-based access control.
+- Row Level Security.
+- Permission-based sharing.
+- Secure file storage.
+- Private document URLs.
+- Input validation.
+- Output sanitization.
+- Rate limiting.
+- Session management.
+- Audit logs.
+- Secure API key handling.
+
+Camera access requires explicit device permission.
+
+Family synchronization requires explicit member consent.
+
+AI document processing must clearly explain what data is being processed and where it is sent.
+
+Never expose bank passwords, PINs, OTPs, or full card credentials.
+
+Never treat OCR output as verified banking data.
+
+==================================================
+18. AUTOMATED QUALITY ASSURANCE
+==================================================
+
+Test all major workflows.
+
+CAMERA:
+- Camera permission.
+- Capture.
+- Image upload.
+- OCR.
+- Data extraction.
+- Duplicate detection.
+- User confirmation.
+- Transaction save.
+
+FAMILY:
+- Family creation.
+- Invitation.
+- Acceptance.
+- Permission selection.
+- Shared balance.
+- Contribution.
+- Revocation.
+- Synchronization.
+- Audit history.
+
+DESIGN:
+- Responsive layout.
+- Motion performance.
+- Dark mode.
+- Light mode.
+- Reduced motion.
+- Accessibility.
+- Visual regression.
+
+DOWNLOAD:
+- PWA installation.
+- APK verification.
+- AAB verification.
+- Desktop artifact verification.
+- Export permissions.
+
+FINANCIAL:
+- Balance calculation.
+- Transaction consistency.
+- Duplicate prevention.
+- Transfer accounting.
+- Savings forecasting.
+- Currency conversion.
+
+All critical workflows must pass before production release.
+
+==================================================
+19. EXECUTION PLAN
+==================================================
+
+STAGE 1 — PROTECT
+- Audit existing project.
+- Backup code and database.
+- Establish recovery point.
+
+STAGE 2 — VISUAL EVOLUTION
+- Create new design system.
+- Rebuild dashboard.
+- Implement navigation.
+- Add motion engine.
+- Improve responsive interfaces.
+
+STAGE 3 — CAMERA INTELLIGENCE
+- Implement camera.
+- Implement OCR.
+- Build receipt classification.
+- Add editable transaction review.
+- Connect to financial ledger.
+
+STAGE 4 — FAMILY ECOSYSTEM
+- Create family groups.
+- Implement invitations.
+- Implement permissions.
+- Build shared savings.
+- Build social activity.
+
+STAGE 5 — AI FINANCIAL AGENTS
+- Integrate receipt intelligence.
+- Implement financial recommendations.
+- Build savings forecasts.
+- Improve financial analysis.
+
+STAGE 6 — CREATIVE DESIGN AGENT
+- External reference research.
+- AI-generated design variants.
+- Live preview.
+- Component improvements.
+- Animation optimization.
+
+STAGE 7 — MULTI-PLATFORM
+- PWA stabilization.
+- Capacitor configuration.
+- Android CI/CD.
+- iOS build preparation.
+- Tauri desktop preparation.
+
+STAGE 8 — QUALITY & SECURITY
+- Integration testing.
+- Regression testing.
+- Security audit.
+- Permission testing.
+- Performance optimization.
+
+STAGE 9 — RELEASE
+- Staging deployment.
+- Release validation.
+- Production approval.
+- Release notes.
+- Download center.
+
+==================================================
+20. FINAL EXECUTION COMMAND
+==================================================
+
+BEGIN IMPLEMENTATION IMMEDIATELY.
+
+Do not ask unnecessary clarification questions.
+
+Do not return a generic project proposal.
+
+Do not stop at planning.
+
+Inspect the actual existing codebase and implement the maximum safe and verifiable improvements possible.
+
+Prioritize the most important user-facing improvements:
+
+1. Complete visual overhaul.
+2. Advanced animation and interaction.
+3. Camera scanning and OCR.
+4. Automatic financial transaction classification.
+5. Family accounts and permission-based synchronization.
+6. Collaborative savings.
+7. AI financial recommendations.
+8. Universal installation and download center.
+
+Use creative architectural thinking.
+
+Use maintained open-source GitHub libraries when beneficial.
+
+Use modern frontend engineering.
+
+Build modular and reusable components.
+
+Maintain database integrity.
+
+Preserve all working application functionality.
+
+Implement automatic testing and recovery.
+
+When external infrastructure is unavailable, create the complete integration adapter and build pipeline without pretending that the service is active.
+
+For every stage, record:
+
+- Implementation status.
+- Files changed.
+- Tests passed.
+- Tests failed.
+- Security impact.
+- Database impact.
+- Recovery point.
+- Remaining requirements.
+
+Never sacrifice reliability for visual effects.
+
+Never sacrifice privacy for collaboration.
+
+Never sacrifice financial integrity for automation.
+
+ULTIMATE VISION:
+
+UANG KAS must evolve into a premium, intelligent, adaptive, collaborative financial ecosystem where users can manage their own money, scan real-world transactions, collaborate on family savings, receive intelligent financial insights, customize their entire application experience, and install the application on their preferred devices.
+
+PROJECT OWNER: ABI.
+
+EXECUTE THE UANG KAS V4 EVOLUTION NOW.

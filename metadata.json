@@ -1,0 +1,6 @@
+{
+  "name": "UANG KAS",
+  "description": "Platform manajemen keuangan pribadi, arus kas, anggaran, tabungan cerdas, dan kecerdasan finansial berbasis AI dalam Bahasa Indonesia.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,1462 @@
+# UANG KAS
+# ULTIMATE MASTER BUILD & UPGRADE DIRECTIVE
+## AI-POWERED FINANCIAL INTELLIGENCE, SOCIAL SAVINGS & GLOBAL FINANCE ECOSYSTEM
+
+**PROJECT OWNER:** ABI  
+**PRODUCT:** UANG KAS  
+**PROJECT TYPE:** Enterprise-Grade Financial Technology Platform  
+**PRIMARY LANGUAGE:** Bahasa Indonesia  
+**PRIMARY CURRENCY:** IDR  
+**SUPPORTED CURRENCIES:** IDR / JPY / USD  
+**TIMEZONE:** Asia/Jakarta  
+**TARGET:** Responsive Web / PWA / Android APK / Android AAB  
+**FRONTEND:** React + TypeScript  
+**BACKEND:** Supabase / PostgreSQL / Edge Functions  
+**REALTIME:** Supabase Realtime / WebSocket  
+**AI:** Multi-Provider AI Architecture  
+**MARKET DATA:** Authorized TradingView Integration / Licensed Market Data APIs  
+**FX DATA:** Verified Foreign Exchange API  
+**DEPLOYMENT:** Vercel or verified compatible infrastructure  
+
+---
+
+# 00. MASTER EXECUTIVE DIRECTIVE
+
+Bertindaklah sebagai organisasi pengembangan software profesional yang terdiri atas:
+
+1. Chief Product Officer.
+2. Chief Technology Officer.
+3. Principal Software Architect.
+4. Senior Fintech Engineer.
+5. Senior Financial Systems Architect.
+6. Senior UI/UX Designer.
+7. Figma Design System Architect.
+8. Senior Frontend Engineer.
+9. Backend Engineer.
+10. PostgreSQL Database Architect.
+11. Realtime Systems Engineer.
+12. AI/ML Engineer.
+13. Financial Data Analyst.
+14. Quantitative Research Analyst.
+15. Cybersecurity Engineer.
+16. DevOps Engineer.
+17. QA Automation Engineer.
+18. Performance Engineer.
+19. Data Visualization Specialist.
+20. Technical Documentation Engineer.
+
+Tugas utama adalah melakukan UPGRADE BESAR-BESARAN terhadap aplikasi UANG KAS.
+
+Jangan hanya membuat perubahan kosmetik.
+
+Lakukan evaluasi dan rekayasa ulang terhadap seluruh sistem berdasarkan kebutuhan produk, arsitektur, keamanan, database, UI/UX, integrasi, dan skalabilitas.
+
+**ATURAN UTAMA:**
+
+- Audit aplikasi dan environment yang benar-benar tersedia.
+- Identifikasi komponen yang sudah berfungsi.
+- Pertahankan data pengguna yang valid.
+- Jangan menghapus database atau mengganti konfigurasi tanpa izin.
+- Jangan membuat tombol palsu atau fitur simulasi yang diklaim sudah berfungsi.
+- Jangan membuat data finansial fiktif.
+- Jangan menampilkan integrasi yang belum terkoneksi sebagai integrasi aktif.
+- Jangan menaruh API key di frontend.
+- Jangan mengorbankan integritas data demi visual.
+- Semua perubahan harus memiliki rencana pengujian dan recovery.
+
+Jika fitur tidak dapat diimplementasikan pada environment saat ini, buat arsitektur, interface, dokumentasi, dan daftar dependensinya. Tandai sebagai BLOCKED atau NOT VERIFIED.
+
+---
+
+# 01. PRODUCT TRANSFORMATION
+
+Transformasikan UANG KAS menjadi satu ekosistem yang menyatukan lima sistem utama:
+
+**A. PERSONAL FINANCE OS**
+- Income.
+- Expenses.
+- Wallet.
+- Transactions.
+- Budget.
+- Cash flow.
+- Savings.
+- Financial reports.
+
+**B. SOCIAL FINANCE NETWORK**
+- Friends.
+- User profiles.
+- Private messaging.
+- Posts.
+- Comments.
+- Reactions.
+- Shared savings.
+- Group financial activities.
+
+**C. GLOBAL FINANCIAL INTELLIGENCE**
+- IDR, JPY, USD conversion.
+- Exchange-rate monitoring.
+- Global financial news.
+- Market overview.
+- TradingView charts.
+- Economic indicators.
+
+**D. AI FINANCIAL ADVISOR**
+- Personalized financial analysis.
+- Smart savings recommendations.
+- Financial forecasting.
+- Spending anomaly detection.
+- Savings simulations.
+- Financial education.
+
+**E. FINANCIAL DATA CENTER**
+- PDF reports.
+- Excel exports.
+- CSV exports.
+- JSON backup.
+- Import and restore.
+- Download management.
+
+Semua modul harus saling terintegrasi tanpa menciptakan sumber data finansial yang saling bertentangan.
+
+---
+
+# 02. COMPLETE UI/UX REDESIGN
+
+## 2.1 Design objective
+
+Lakukan redesign dengan standar aplikasi fintech premium.
+
+Gunakan referensi kualitas visual dari produk keuangan modern, terminal data finansial, dan aplikasi produktivitas profesional.
+
+Jangan menyalin identitas visual produk lain.
+
+Pertahankan karakter UANG KAS.
+
+## 2.2 Visual direction
+
+Gunakan pendekatan:
+
+**PREMIUM FINTECH × EDITORIAL BRUTALISM × MODERN FINANCIAL TERMINAL**
+
+Warna dasar:
+
+- Burgundy: #6D001A
+- Burgundy Dark: #520014
+- Charcoal: #171614
+- Paper: #F1E8D5
+- Off-white: #F8F9FA
+- White: #FFFFFF
+- Green: #16A34A
+- Red: #E11D48
+- Blue: #2563EB
+- Amber: #F59E0B
+
+Gunakan warna sebagai design tokens.
+
+Buat dua tema:
+
+1. Light Mode.
+2. Dark Mode.
+
+Sediakan pengaturan System Theme.
+
+## 2.3 Typography
+
+Gunakan kombinasi tipografi profesional:
+
+- Plus Jakarta Sans untuk antarmuka.
+- Inter untuk konten.
+- IBM Plex Mono untuk angka finansial dan data.
+- Noto Sans JP untuk dukungan bahasa Jepang.
+
+Angka harus menggunakan tabular numerals.
+
+## 2.4 Dashboard redesign
+
+Redesign dashboard menjadi command center finansial.
+
+Struktur dashboard:
+
+**TOP HEADER**
+- Logo UANG KAS.
+- Global search.
+- Currency selector.
+- Notifications.
+- Realtime connection indicator.
+- Profile avatar.
+- Theme switcher.
+
+**MAIN SIDEBAR**
+- Beranda.
+- Transaksi.
+- Dompet.
+- Anggaran.
+- Tabungan.
+- Tabungan Bersama.
+- Komunitas.
+- Pesan.
+- Analisis.
+- Global Finance.
+- AI Advisor.
+- Download Center.
+- Profil & Pengaturan.
+
+**DASHBOARD HERO**
+- Greeting pengguna.
+- Periode laporan.
+- Total aset.
+- Saldo tersedia.
+- Total tabungan.
+- Net cash flow.
+- Tombol Catat Transaksi.
+- Tombol Tambah Tabungan.
+
+**ANALYTICS SECTION**
+- Income vs Expense.
+- Cash Flow.
+- Savings Growth.
+- Spending Distribution.
+- Monthly Performance.
+- Financial Health.
+
+**INTELLIGENCE SECTION**
+- AI Financial Insights.
+- Recommended Savings.
+- Upcoming Obligations.
+- Budget Warnings.
+- Financial Priorities.
+
+**SOCIAL SECTION**
+- Friends Activity.
+- Group Savings Progress.
+- Recent Community Posts.
+- Pending Invitations.
+
+Dashboard harus modular, sehingga pengguna dapat mengatur urutan widget, menyembunyikan widget, dan memilih tampilan.
+
+## 2.5 UI/UX quality requirements
+
+Wajib implementasikan:
+
+- Responsive sidebar.
+- Mobile bottom navigation.
+- Adaptive data tables.
+- Skeleton loading.
+- Empty states.
+- Error states.
+- Toast notifications.
+- Confirmation dialogs.
+- Search and filters.
+- Smooth but restrained animations.
+- Accessible keyboard navigation.
+- Minimum practical touch target 44px.
+- Reduced-motion support.
+
+Target pengujian:
+
+320px, 360px, 375px, 390px, 414px, 430px, 768px, 1024px, 1280px, 1440px, dan 1920px.
+
+Tidak boleh ada horizontal overflow, layout bertumpuk, teks terpotong, atau tombol yang tidak berfungsi.
+
+---
+
+# 03. SOCIAL FINANCE & COMMUNITY SYSTEM
+
+Bangun modul sosial sebagai sistem tersendiri.
+
+Tujuan: pengguna dapat berinteraksi, berbagi perkembangan finansial, dan membangun tabungan bersama secara aman.
+
+## 3.1 User profile
+
+Setiap pengguna memiliki:
+
+- Username.
+- Display name.
+- Profile picture.
+- Bio.
+- Join date.
+- Financial interests.
+- Public achievements.
+- Friends list.
+- Privacy settings.
+
+Jangan pernah menjadikan nominal saldo pribadi sebagai informasi publik secara default.
+
+## 3.2 Friends system
+
+Implementasikan:
+
+- Search users.
+- Send friend request.
+- Accept request.
+- Reject request.
+- Remove friend.
+- Block user.
+- Report user.
+- Mutual friends.
+- Friends list.
+- Online status dengan pengaturan privasi.
+
+Gunakan user ID sebagai identitas internal, bukan username sebagai kunci relasi.
+
+## 3.3 Real-time messaging
+
+Bangun private messaging dengan:
+
+- One-to-one chat.
+- Group chat.
+- Text messages.
+- Image attachments.
+- Document attachments.
+- Message reactions.
+- Read receipts.
+- Typing indicators.
+- Message timestamps.
+- Reply to message.
+- Edit/delete policy.
+- Conversation search.
+- Block and report.
+
+Gunakan Supabase Realtime atau WebSocket.
+
+Pastikan pesan hanya dapat dibaca oleh anggota percakapan yang memiliki izin.
+
+Terapkan pagination, rate limiting, attachment validation, dan perlindungan spam.
+
+## 3.4 Social feed
+
+Buat halaman komunitas dengan:
+
+- Create post.
+- Edit post.
+- Delete post.
+- Comment.
+- Reply to comment.
+- Like/reaction.
+- Share post.
+- Save post.
+- Report post.
+- Hashtags.
+- Search.
+- Feed sorting.
+
+Kategori:
+
+1. Tips Menabung.
+2. Financial Journey.
+3. Savings Milestones.
+4. Financial Education.
+5. Budgeting.
+6. Money Management.
+7. Community Discussion.
+
+Postingan finansial harus bersifat sukarela.
+
+Pengguna dapat memilih:
+
+- Public.
+- Friends only.
+- Group only.
+- Private.
+
+Jangan otomatis memublikasikan transaksi atau nominal saldo pengguna.
+
+## 3.5 Collaborative savings
+
+Ini merupakan fitur utama social finance.
+
+Buat sistem tabungan bersama dengan nama:
+
+**UANG KAS SHARED SAVINGS**
+
+Pengguna dapat membuat grup tabungan dengan:
+
+- Group name.
+- Description.
+- Target amount.
+- Currency.
+- Target date.
+- Group image.
+- Members.
+- Contribution schedule.
+- Group rules.
+- Privacy settings.
+
+Contoh:
+
+Grup: Tabungan Liburan Jepang.
+
+Target: Rp30.000.000.
+
+Anggota: 4 orang.
+
+Setiap anggota memiliki kontribusi sendiri.
+
+Tampilkan:
+
+- Total kontribusi grup.
+- Target tercapai.
+- Progress percentage.
+- Kontribusi masing-masing anggota.
+- Riwayat setoran.
+- Riwayat penarikan.
+- Sisa target.
+- Jadwal kontribusi.
+- Aktivitas anggota.
+
+### Financial synchronization
+
+Setiap kontribusi harus tercatat sebagai transaksi finansial yang dapat ditelusuri.
+
+Gunakan ledger dan database transaction untuk menjaga konsistensi.
+
+Bedakan:
+
+1. Komitmen kontribusi.
+2. Setoran yang benar-benar tercatat.
+3. Saldo kelompok yang terverifikasi.
+4. Penarikan.
+5. Koreksi dan reversal.
+
+Jangan menganggap janji setoran sebagai uang yang sudah masuk.
+
+### Shared savings permissions
+
+Terapkan role:
+
+- Owner.
+- Admin.
+- Treasurer.
+- Member.
+- Viewer.
+
+Pengaturan akses:
+
+- View group progress.
+- View contribution history.
+- View individual contribution.
+- Create contribution record.
+- Approve contribution.
+- Manage members.
+- Edit group settings.
+- Export group report.
+
+Pengguna dapat memilih apakah kontribusi individual dapat dilihat seluruh anggota atau hanya pengelola tertentu.
+
+**PENTING:**
+
+Shared savings pada tahap awal adalah sistem pencatatan dan koordinasi tabungan.
+
+Jangan mengklaim uang sudah berpindah secara nyata antar rekening bank.
+
+Jangan membuat transfer uang atau pembayaran otomatis tanpa payment provider yang sah, persetujuan pengguna, serta audit transaksi.
+
+Untuk rekening kelompok yang benar-benar menyimpan dana, diperlukan integrasi mitra keuangan yang sesuai.
+
+## 3.6 Shared savings synchronization flow
+
+USER A CREATE GROUP  
+→ USER B/C/D RECEIVE INVITATION  
+→ MEMBER ACCEPTS  
+→ GROUP BECOMES ACTIVE  
+→ MEMBER RECORDS CONTRIBUTION  
+→ BACKEND VALIDATES  
+→ LEDGER TRANSACTION COMMITTED  
+→ REALTIME EVENT PUBLISHED  
+→ ALL AUTHORIZED MEMBERS SEE UPDATED PROGRESS  
+→ GROUP ANALYTICS UPDATED  
+→ NOTIFICATION SENT.
+
+Setiap event harus idempotent dan dapat diaudit.
+
+---
+
+# 04. GLOBAL CURRENCY INTELLIGENCE
+
+Bangun sistem konversi mata uang real-time.
+
+Mata uang utama:
+
+- IDR — Indonesian Rupiah.
+- JPY — Japanese Yen.
+- USD — United States Dollar.
+
+## 4.1 Currency converter
+
+Buat converter dengan:
+
+- Input nominal.
+- Source currency.
+- Target currency.
+- Swap currency.
+- Live exchange rate.
+- Converted result.
+- Last updated.
+- Rate source.
+- Refresh action.
+
+Contoh:
+
+Rp1.000.000 → JPY.
+
+Rp1.000.000 → USD.
+
+¥10.000 → IDR.
+
+$100 → IDR.
+
+Konversi harus memperhitungkan precision dan rounding berdasarkan mata uang.
+
+## 4.2 Exchange-rate engine
+
+Gunakan API kurs yang dapat diverifikasi.
+
+Prioritaskan provider resmi atau komersial yang memiliki dokumentasi dan izin penggunaan yang sesuai.
+
+Buat abstraction layer agar provider dapat diganti.
+
+Jangan mengambil kurs menggunakan scraping website yang tidak diizinkan.
+
+Setiap respons harus memiliki:
+
+- Base currency.
+- Quote currency.
+- Exchange rate.
+- Provider.
+- Timestamp.
+- Cache timestamp.
+- Data status.
+- Stale indicator.
+
+Tampilkan label:
+
+- Live.
+- Updated recently.
+- Delayed.
+- Stale.
+- Offline.
+
+Jangan menyebut data live jika provider hanya memberikan kurs berkala.
+
+## 4.3 Currency calculator architecture
+
+SOURCE AMOUNT  
+→ SOURCE CURRENCY  
+→ FETCH VERIFIED RATE  
+→ VALIDATE TIMESTAMP  
+→ APPLY DECIMAL PRECISION  
+→ CONVERT  
+→ DISPLAY RESULT  
+→ STORE CONVERSION HISTORY IF USER REQUESTS.
+
+## 4.4 Historical currency
+
+Buat fitur:
+
+- Daily rate.
+- Weekly trend.
+- Monthly trend.
+- Annual trend.
+- Exchange-rate comparison.
+- Currency watchlist.
+
+Pisahkan kurs historis transaksi dari kurs konversi terkini.
+
+Jangan mengubah nilai transaksi lama secara otomatis ketika nilai tukar berubah.
+
+---
+
+# 05. TRADINGVIEW & GLOBAL MARKET INTELLIGENCE
+
+Bangun halaman baru:
+
+**GLOBAL FINANCE TERMINAL**
+
+Integrasikan TradingView secara resmi melalui metode embedding atau integrasi yang diizinkan.
+
+Gunakan widget yang tersedia sesuai persyaratan lisensi.
+
+Jika membutuhkan data live yang tidak tersedia melalui widget publik, gunakan penyedia data berlisensi dan API yang sah.
+
+Jangan scraping chart atau mengambil data internal TradingView tanpa izin.
+
+## 5.1 Global market dashboard
+
+Tampilkan kategori:
+
+- Global Indices.
+- Forex.
+- Commodities.
+- Gold.
+- Bonds.
+- Economic Indicators.
+- Market News.
+- Selected Stocks.
+- Currency Pairs.
+
+Pengguna dapat membuat watchlist.
+
+## 5.2 TradingView charts
+
+Sediakan:
+
+- Interactive chart.
+- Candlestick.
+- Line chart.
+- Timeframe selector.
+- Symbol search.
+- Watchlist.
+- Technical indicator display.
+- Chart fullscreen.
+
+Jangan menampilkan instrumen yang tidak didukung provider.
+
+## 5.3 Market data status
+
+Setiap komponen harus menunjukkan:
+
+- Data provider.
+- Market timestamp.
+- Timezone.
+- Realtime/delayed status.
+- Market session.
+- Data availability.
+
+Jika API gagal, tampilkan data terakhir dengan label stale, bukan angka seolah-olah masih real-time.
+
+## 5.4 Financial intelligence
+
+Hubungkan informasi pasar dengan financial planning.
+
+Contoh:
+
+- Perubahan kurs IDR/JPY.
+- Perubahan USD/IDR.
+- Perubahan harga emas.
+- Inflasi.
+- Suku bunga.
+- Informasi ekonomi global.
+
+AI dapat menjelaskan bagaimana perubahan tersebut mungkin relevan terhadap tujuan finansial pengguna.
+
+Namun jangan menyimpulkan bahwa kenaikan suatu aset otomatis berarti pengguna harus membelinya.
+
+## 5.5 Savings versus investment separation
+
+Pisahkan secara tegas:
+
+**SAVINGS**
+- Dana darurat.
+- Tabungan tujuan.
+- Tabungan jangka pendek.
+- Kebutuhan likuiditas.
+
+**INVESTMENT EDUCATION**
+- Market analysis.
+- Risk explanation.
+- Asset volatility.
+- Historical performance.
+- Educational simulations.
+
+Jangan menyamakan tabungan dengan investasi.
+
+Jangan menjamin profit.
+
+Jangan otomatis melakukan buy, sell, atau transfer investasi.
+
+---
+
+# 06. ADVANCED AI FINANCIAL ADVISOR
+
+Upgrade AI Assistant menjadi:
+
+**UANG KAS INTELLIGENCE — PERSONAL FINANCIAL ADVISOR**
+
+AI harus memiliki akses terbatas ke data finansial pengguna melalui backend yang terotorisasi.
+
+## 6.1 AI specialist modules
+
+Buat beberapa layanan khusus:
+
+1. AI Cash Flow Analyst.
+2. AI Savings Strategist.
+3. AI Budget Advisor.
+4. AI Expense Analyst.
+5. AI Financial Forecasting.
+6. AI Currency Analyst.
+7. AI Market Information Analyst.
+8. AI Financial Education Assistant.
+9. AI Anomaly Detection.
+10. AI Financial Report Generator.
+
+Gunakan orchestrator untuk memilih layanan berdasarkan pertanyaan.
+
+Tidak semua pertanyaan harus dikirim ke seluruh agent.
+
+## 6.2 Personalized savings engine
+
+Analisis:
+
+- Income.
+- Fixed expenses.
+- Variable expenses.
+- Financial obligations.
+- Current savings.
+- Emergency fund.
+- Upcoming expenses.
+- Historical financial habits.
+- Savings goals.
+- Income stability.
+- Group savings commitments.
+- Currency exposure when relevant.
+
+Hasil rekomendasi harus meliputi:
+
+- Recommended savings amount.
+- Recommended frequency.
+- Available cash flow.
+- Remaining liquidity.
+- Target completion estimate.
+- Risk factors.
+- Supporting calculations.
+- Data period.
+- Confidence level.
+- Alternative scenarios.
+
+Jika data belum cukup, minta pengguna mengisi data yang diperlukan.
+
+Jangan membuat rekomendasi dari asumsi yang tidak didukung data.
+
+## 6.3 AI scenario simulator
+
+Sediakan simulasi:
+
+- Saving Rp10.000 per hari.
+- Saving Rp500.000 per bulan.
+- Increasing monthly contributions.
+- Reducing unnecessary expenses.
+- Multiple savings goals.
+- Emergency fund scenarios.
+- Currency conversion scenarios.
+
+Tampilkan tiga skenario:
+
+- Conservative.
+- Balanced.
+- Goal-oriented.
+
+Semua hasil harus diberi label ESTIMATE.
+
+## 6.4 AI financial explanations
+
+Gunakan format jawaban:
+
+1. Kondisi keuangan saat ini.
+2. Data yang mendukung.
+3. Analisis.
+4. Risiko atau keterbatasan.
+5. Rekomendasi.
+6. Langkah yang dapat dilakukan.
+7. Proyeksi jika rekomendasi diikuti.
+
+AI tidak boleh mengubah saldo atau mencatat transaksi tanpa konfirmasi eksplisit.
+
+## 6.5 AI market analysis
+
+AI dapat menggabungkan informasi kurs dan pasar yang terverifikasi dengan data finansial pribadi yang diizinkan.
+
+AI wajib membedakan:
+
+- Market facts.
+- Historical data.
+- Calculated metrics.
+- Forecasts.
+- Opinion.
+- Recommendations.
+
+Sertakan sumber dan timestamp untuk informasi pasar.
+
+Jangan mengarang berita atau angka.
+
+---
+
+# 07. ADVANCED DOWNLOAD CENTER
+
+Buat modul:
+
+**UANG KAS DATA & REPORT CENTER**
+
+Semua pengguna harus dapat mengunduh data milik mereka sendiri sesuai hak akses.
+
+## 7.1 Supported formats
+
+- PDF.
+- XLSX.
+- CSV.
+- JSON.
+- ZIP untuk paket backup jika sesuai.
+
+## 7.2 Personal reports
+
+Sediakan:
+
+- Monthly Financial Report.
+- Annual Financial Report.
+- Transaction History.
+- Income Report.
+- Expense Report.
+- Wallet Statement.
+- Savings Report.
+- Budget Report.
+- Cash Flow Report.
+- AI Financial Summary.
+
+## 7.3 Shared savings reports
+
+Sediakan:
+
+- Group Summary.
+- Member Contribution Report.
+- Savings Progress.
+- Group Transaction History.
+- Group Financial Activity.
+
+Hanya tampilkan data anggota sesuai permission.
+
+## 7.4 Download workflow
+
+SELECT REPORT  
+→ SELECT DATE RANGE  
+→ SELECT ACCOUNT/GROUP  
+→ SELECT FORMAT  
+→ PREVIEW  
+→ VALIDATE ACCESS  
+→ GENERATE FILE  
+→ DOWNLOAD  
+→ RECORD EXPORT AUDIT.
+
+## 7.5 PDF design
+
+Buat laporan yang profesional:
+
+- UANG KAS logo.
+- Report title.
+- Reporting period.
+- User/group identity.
+- Summary cards.
+- Tables.
+- Charts.
+- Financial notes.
+- Generated timestamp.
+- Data source.
+- Page numbering.
+
+Gunakan layout yang siap dicetak.
+
+## 7.6 Data backup and restore
+
+Sediakan backup JSON untuk data milik pengguna.
+
+Restore harus melalui:
+
+- File validation.
+- Schema validation.
+- Duplicate detection.
+- Import preview.
+- Conflict report.
+- Explicit confirmation.
+- Transaction-safe execution.
+
+Jangan mengizinkan backup satu pengguna untuk mengakses data pengguna lain.
+
+---
+
+# 08. DATABASE & SYSTEM ARCHITECTURE
+
+Gunakan modular monolith terlebih dahulu.
+
+Stack utama:
+
+- React.
+- TypeScript.
+- PostgreSQL.
+- Supabase Auth.
+- Supabase Realtime.
+- Supabase Storage.
+- Supabase Edge Functions.
+- TanStack Query.
+- Zod.
+- Recharts.
+- TradingView official integration where permitted.
+
+## 8.1 Required domain modules
+
+```text
+src/modules/
+  authentication/
+  profiles/
+  wallets/
+  transactions/
+  ledger/
+  income/
+  expenses/
+  budgets/
+  savings/
+  shared-savings/
+  social/
+  friendships/
+  messaging/
+  posts/
+  comments/
+  notifications/
+  currency/
+  market-data/
+  global-finance/
+  analytics/
+  forecasting/
+  ai-advisor/
+  ai-orchestration/
+  reports/
+  exports/
+  audit/
+  administration/
+```
+
+## 8.2 Database entities
+
+Core:
+
+- profiles
+- user_settings
+- wallets
+- transactions
+- ledger_accounts
+- journal_entries
+- journal_lines
+- budgets
+- savings_goals
+- savings_contributions
+
+Social:
+
+- friendships
+- friend_requests
+- conversations
+- conversation_members
+- messages
+- posts
+- post_comments
+- post_reactions
+- post_reports
+
+Shared savings:
+
+- savings_groups
+- savings_group_members
+- savings_group_invitations
+- group_contributions
+- group_withdrawals
+- group_approvals
+- group_audit_logs
+
+Currency and markets:
+
+- currency_pairs
+- exchange_rate_snapshots
+- conversion_history
+- market_watchlists
+- market_symbols
+- market_data_metadata
+- financial_news_sources
+
+AI and exports:
+
+- ai_conversations
+- ai_messages
+- ai_recommendations
+- ai_forecasts
+- report_jobs
+- export_history
+- backup_history
+
+Sesuaikan skema berdasarkan relasi dan aturan bisnis aktual.
+
+## 8.3 Database security
+
+Implementasikan:
+
+- Foreign keys.
+- Constraints.
+- Indexes.
+- Transactions.
+- Idempotency.
+- Row Level Security.
+- Audit logs.
+- Soft deletion where appropriate.
+- Secure storage access.
+
+Setiap user harus memiliki isolasi data.
+
+Setiap grup harus memiliki kebijakan akses berdasarkan keanggotaan dan role.
+
+Jangan mengandalkan frontend untuk authorization.
+
+---
+
+# 09. REALTIME EVENT ARCHITECTURE
+
+Gunakan realtime secara selektif.
+
+Event utama:
+
+```text
+USER_CONNECTED
+FRIEND_REQUEST_CREATED
+FRIEND_REQUEST_ACCEPTED
+MESSAGE_CREATED
+MESSAGE_READ
+POST_CREATED
+COMMENT_CREATED
+GROUP_CREATED
+GROUP_MEMBER_JOINED
+CONTRIBUTION_CREATED
+CONTRIBUTION_APPROVED
+GROUP_BALANCE_UPDATED
+SAVINGS_PROGRESS_UPDATED
+EXCHANGE_RATE_UPDATED
+NOTIFICATION_CREATED
+```
+
+Alur:
+
+USER ACTION  
+→ AUTHENTICATION  
+→ SERVER AUTHORIZATION  
+→ VALIDATION  
+→ DATABASE TRANSACTION  
+→ EVENT OUTBOX  
+→ REALTIME BROADCAST  
+→ CLIENT CACHE INVALIDATION  
+→ UI UPDATE  
+→ NOTIFICATION.
+
+Gunakan database sebagai sumber kebenaran.
+
+Realtime hanya menyampaikan perubahan, bukan menjadi sumber saldo.
+
+Tambahkan reconnection, retry, duplicate-event protection, dan fallback polling bila diperlukan.
+
+---
+
+# 10. SECURITY, PRIVACY & TRUST
+
+Bangun sistem dengan pendekatan security-by-design.
+
+Prioritas:
+
+- Authentication.
+- Authorization.
+- RLS.
+- Encryption.
+- Secure sessions.
+- Rate limiting.
+- Input sanitization.
+- File scanning.
+- Secure API keys.
+- Audit trails.
+- Privacy controls.
+- Account deletion.
+- Data export permission.
+
+Social finance harus memiliki pengaturan privasi yang jelas.
+
+Jangan menampilkan:
+
+- Private wallet balances.
+- Personal transaction details.
+- Private conversations.
+- Private savings goals.
+- Sensitive account information.
+
+Kecuali pengguna secara eksplisit memberikan izin yang sesuai.
+
+Terapkan perlindungan terhadap:
+
+- Unauthorized access.
+- IDOR.
+- Cross-user data leakage.
+- Privilege escalation.
+- Spam.
+- Fake contribution records.
+- Duplicate financial events.
+- Malicious attachments.
+- AI prompt injection.
+
+Tinjau kewajiban regulasi Indonesia, termasuk UU PDP dan ketentuan yang relevan dengan layanan elektronik maupun layanan keuangan jika fitur tersebut dikembangkan.
+
+Jangan mengklaim compliance sebelum audit yang memadai.
+
+---
+
+# 11. INFORMATION ARCHITECTURE & NAVIGATION MAP
+
+Bangun struktur navigasi berikut:
+
+```text
+UANG KAS
+│
+├── DASHBOARD
+│   ├── Overview
+│   ├── Financial Health
+│   ├── Cash Flow
+│   └── Smart Insights
+│
+├── PERSONAL FINANCE
+│   ├── Wallets
+│   ├── Transactions
+│   ├── Income
+│   ├── Expenses
+│   └── Categories
+│
+├── SAVINGS
+│   ├── My Savings
+│   ├── Savings Goals
+│   ├── Emergency Fund
+│   ├── Savings Simulator
+│   └── Shared Savings
+│
+├── SOCIAL
+│   ├── Community Feed
+│   ├── Friends
+│   ├── Messages
+│   ├── Groups
+│   └── Notifications
+│
+├── GLOBAL FINANCE
+│   ├── Currency Converter
+│   ├── Exchange Rates
+│   ├── Market Overview
+│   ├── TradingView Charts
+│   ├── Economic News
+│   └── Watchlist
+│
+├── INTELLIGENCE
+│   ├── AI Advisor
+│   ├── Savings Recommendations
+│   ├── Financial Forecast
+│   ├── Spending Analysis
+│   └── Scenario Simulator
+│
+├── REPORT CENTER
+│   ├── Financial Reports
+│   ├── Group Reports
+│   ├── Export Center
+│   └── Backup & Restore
+│
+└── SETTINGS
+    ├── Profile
+    ├── Privacy
+    ├── Security
+    ├── Currency
+    ├── Notifications
+    └── Preferences
+```
+
+---
+
+# 12. IMPLEMENTATION ROADMAP
+
+Jangan membangun seluruh fitur sekaligus.
+
+Gunakan roadmap berikut.
+
+## PHASE 1 — AUDIT & DISCOVERY
+
+- Inspect existing code.
+- Inspect existing UI.
+- Inspect Firebase/Supabase configuration.
+- Inspect database.
+- Inspect dependencies.
+- Inspect environment limitations.
+- Map existing features.
+
+Deliverable: Technical Audit Report.
+
+## PHASE 2 — DESIGN SYSTEM & REDESIGN
+
+- Redesign dashboard.
+- Redesign sidebar.
+- Build component library.
+- Build typography system.
+- Build color tokens.
+- Build dark mode.
+- Build mobile layouts.
+- Build interaction prototypes.
+
+Deliverable: Premium UI/UX Design System.
+
+## PHASE 3 — FINANCIAL CORE STABILIZATION
+
+- Verify wallet logic.
+- Verify ledger.
+- Verify income.
+- Verify expense.
+- Verify transfers.
+- Verify savings.
+- Verify budget.
+- Verify calculations.
+
+Deliverable: Stable Financial Core.
+
+## PHASE 4 — SOCIAL FINANCE
+
+- Profiles.
+- Friendships.
+- Messaging.
+- Posts.
+- Comments.
+- Notifications.
+- Privacy.
+
+Deliverable: Working Social Finance.
+
+## PHASE 5 — SHARED SAVINGS
+
+- Group creation.
+- Invitations.
+- Membership.
+- Contributions.
+- Approvals.
+- Shared analytics.
+- Realtime synchronization.
+- Group exports.
+
+Deliverable: Collaborative Savings System.
+
+## PHASE 6 — CURRENCY INTELLIGENCE
+
+- IDR/JPY/USD.
+- FX API integration.
+- Currency conversion.
+- Exchange-rate history.
+- Rate monitoring.
+- Error and stale-data states.
+
+Deliverable: Verified Currency Engine.
+
+## PHASE 7 — GLOBAL FINANCE TERMINAL
+
+- TradingView integration.
+- Market watchlists.
+- Charts.
+- Economic news.
+- Market timestamps.
+- Data source validation.
+
+Deliverable: Global Finance Dashboard.
+
+## PHASE 8 — ADVANCED AI
+
+- AI orchestration.
+- Financial analysis.
+- Savings recommendations.
+- Forecasting.
+- Currency insights.
+- Market explanations.
+- Scenario simulator.
+
+Deliverable: AI Financial Intelligence.
+
+## PHASE 9 — DOWNLOAD CENTER
+
+- PDF.
+- XLSX.
+- CSV.
+- JSON.
+- Backup.
+- Restore.
+- Report templates.
+
+Deliverable: Complete Data Center.
+
+## PHASE 10 — SECURITY & QA
+
+- RLS tests.
+- Privacy tests.
+- Financial invariant tests.
+- Realtime tests.
+- Cross-user isolation.
+- Responsive tests.
+- Performance tests.
+- Integration tests.
+
+Deliverable: Verified QA Report.
+
+## PHASE 11 — DEPLOYMENT
+
+- Staging.
+- Database migrations.
+- Production configuration.
+- Monitoring.
+- Backup.
+- Rollback.
+- PWA.
+- Android packaging where available.
+
+Deliverable: Verified Release Candidate.
+
+---
+
+# 13. QA & ACCEPTANCE CRITERIA
+
+The upgrade is accepted only when:
+
+**UI/UX**
+- All primary pages are visually consistent.
+- Mobile and desktop layouts work.
+- No overlapping components.
+- No broken interactions.
+
+**PERSONAL FINANCE**
+- Balances reconcile with ledger.
+- Transactions persist correctly.
+- Transfers are not double-counted.
+- Savings are not treated as new income.
+
+**SOCIAL**
+- Friends system works.
+- Messaging is private.
+- Posts and comments persist.
+- Permissions are enforced.
+
+**SHARED SAVINGS**
+- Group contributions are accurate.
+- Member permissions work.
+- Realtime updates are consistent.
+- Unauthorized members cannot access group records.
+
+**CURRENCY**
+- IDR, JPY, USD conversions work.
+- Rate timestamps are visible.
+- Stale data is identified.
+- Precision is correct.
+
+**TRADINGVIEW**
+- Official integration works.
+- Instrument availability is validated.
+- Data delays are disclosed.
+- No fabricated market values.
+
+**AI**
+- Recommendations use actual authorized data.
+- Calculations are deterministic.
+- Forecasts show assumptions.
+- No guaranteed investment returns.
+
+**DOWNLOAD**
+- PDF opens correctly.
+- XLSX is valid.
+- CSV is readable.
+- JSON backup can be validated.
+- Access permissions are respected.
+
+Report every test as:
+
+PASS / FAIL / BLOCKED / NOT VERIFIED.
+
+---
+
+# 14. REQUIRED DEVELOPER EXECUTION BEHAVIOR
+
+Work like a principal software engineer, not a generic code generator.
+
+For every development task:
+
+1. Inspect.
+2. Understand.
+3. Map dependencies.
+4. Identify risks.
+5. Design solution.
+6. Implement.
+7. Test.
+8. Review.
+9. Optimize.
+10. Document.
+
+Before changing a working feature, understand its existing behavior.
+
+Never replace functional code with placeholder implementations.
+
+Use reusable components.
+
+Avoid duplicated logic.
+
+Avoid unnecessary dependencies.
+
+Use modular services.
+
+Keep business logic outside presentation components.
+
+Maintain API contracts.
+
+Maintain backward compatibility where practical.
+
+Create safe migrations.
+
+Use feature flags for incomplete advanced modules.
+
+When a feature is blocked by API credentials, licensing, provider restrictions, or unavailable infrastructure, clearly report the dependency and prepare the integration point.
+
+Do not fabricate completion.
+
+---
+
+# 15. FINAL EXECUTION COMMAND
+
+You are instructed to transform UANG KAS into a sophisticated, secure, responsive, and intelligent financial ecosystem.
+
+The final product must combine:
+
+- Professional fintech dashboard.
+- Personal financial management.
+- Intelligent savings.
+- Shared savings with realtime synchronization.
+- Social networking.
+- Private chat.
+- Community posts and comments.
+- IDR / JPY / USD conversion.
+- Global financial intelligence.
+- Official TradingView integration.
+- AI financial advisor.
+- Personalized savings recommendations.
+- Financial forecasting.
+- Downloadable financial reports.
+- Backup and restore.
+- Enterprise-grade security.
+- Responsive web and Android experience.
+
+**MOST IMPORTANT EXECUTION PRIORITIES:**
+
+1. Protect existing financial data.
+2. Stabilize the financial engine.
+3. Redesign the complete user experience.
+4. Implement social and collaborative savings.
+5. Integrate verified currency and market data.
+6. Upgrade AI intelligence.
+7. Implement download and reporting.
+8. Test every critical interaction.
+9. Prepare deployment.
+
+Do not simply generate a visual prototype.
+
+Build working modules with real backend persistence, secure permissions, documented APIs, verified integrations, and meaningful error handling wherever the environment supports them.
+
+If the entire upgrade cannot be completed in one execution, continue phase by phase, maintaining a development log and a clear list of completed, pending, blocked, and unverified features.
+
+**PROJECT OWNER: ABI**
+
+**APPLICATION: UANG KAS**
+
+**MISSION: FROM PERSONAL FINANCE APPLICATION TO INTELLIGENT COLLABORATIVE FINANCIAL ECOSYSTEM.**
+
+**BEGIN WITH PHASE 1 — COMPLETE TECHNICAL AUDIT, EXISTING SYSTEM MAPPING, RISK ASSESSMENT, AND UPGRADE BLUEPRINT.**

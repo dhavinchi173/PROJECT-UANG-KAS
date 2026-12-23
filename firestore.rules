@@ -1,0 +1,1174 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Collection-group discovery for group invitations addressed strictly to the signed-in user
+    match /{path=**}/invitations/{invId} {
+      allow list: if isSignedIn() && resource.data.toUid == request.auth.uid;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isDateString(val) {
+      return val is string && val.size() == 10 && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isMonthKey(val) {
+      return val is string && val.size() == 7 && val.matches('^\\d{4}-\\d{2}$');
+    }
+
+    function isValidTags(tags) {
+      return tags is list && tags.size() <= 8 && (tags.size() == 0 || (tags[0] is string && tags[0].size() <= 30));
+    }
+
+    function isValidWidgets(widgets) {
+      return widgets is list && widgets.size() <= 12 && (widgets.size() == 0 || (widgets[0] is string && widgets[0].size() <= 40));
+    }
+
+    function isValidMemberList(ids, maxSize) {
+      return ids is list && ids.size() >= 1 && ids.size() <= maxSize && ids[0] is string;
+    }
+
+    // --- Parent Master Gate Helpers ---
+    function isConversationMember(convId) {
+      return isSignedIn()
+        && request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.memberIds;
+    }
+
+    function isGroupMember(groupId) {
+      return isSignedIn()
+        && request.auth.uid in get(/databases/$(database)/documents/savings_groups/$(groupId)).data.memberIds;
+    }
+
+    function getGroupMemberRole(groupId) {
+      return get(/databases/$(database)/documents/savings_groups/$(groupId)/members/$(request.auth.uid)).data.role;
+    }
+
+    function isGroupApprover(groupId) {
+      return isGroupMember(groupId)
+        && getGroupMemberRole(groupId) in ['owner', 'admin', 'treasurer'];
+    }
+
+    function isGroupAdmin(groupId) {
+      return isGroupMember(groupId)
+        && getGroupMemberRole(groupId) in ['owner', 'admin'];
+    }
+
+    // --- Existing Entity Validation Blueprints (Preserved) ---
+    function isValidUserProfile(data, userId) {
+      return data.uid == userId
+        && isBoundedString(data.email, 3, 200)
+        && isBoundedString(data.displayName, 1, 100)
+        && data.theme in ['light', 'dark', 'system']
+        && data.savingsStrategy in ['conservative', 'balanced', 'goal_oriented', 'flexible']
+        && data.monthlyReserveTarget is int && data.monthlyReserveTarget >= 0 && data.monthlyReserveTarget <= 1000000000000
+        && (!('developerCredit' in data) || isBoundedString(data.developerCredit, 0, 100))
+        && (!('visibleWidgets' in data) || isValidWidgets(data.visibleWidgets))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWallet(data, userId) {
+      return data.ownerId == userId
+        && isBoundedString(data.name, 1, 60)
+        && data.type in ['cash', 'bank', 'ewallet', 'savings', 'custom']
+        && data.balance is int && data.balance >= -1000000000000 && data.balance <= 10000000000000
+        && data.openingBalance is int && data.openingBalance >= 0 && data.openingBalance <= 10000000000000
+        && (!('institution' in data) || isBoundedString(data.institution, 0, 60))
+        && data.isArchived is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCategory(data, userId) {
+      return data.ownerId == userId
+        && isBoundedString(data.name, 1, 50)
+        && data.type in ['income', 'expense']
+        && data.isEssential is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidTransaction(data, userId) {
+      return data.ownerId == userId
+        && data.type in ['income', 'expense', 'transfer', 'opening_balance', 'savings_contribution', 'savings_withdrawal']
+        && data.status in ['posted', 'reversed']
+        && data.amount is int && data.amount > 0 && data.amount <= 10000000000000
+        && isValidId(data.walletId)
+        && (!('toWalletId' in data) || (isValidId(data.toWalletId) && data.toWalletId != data.walletId))
+        && (!('goalId' in data) || isValidId(data.goalId))
+        && (!('categoryId' in data) || isBoundedString(data.categoryId, 0, 128))
+        && (!('categoryName' in data) || isBoundedString(data.categoryName, 0, 60))
+        && isDateString(data.date)
+        && (!('time' in data) || isBoundedString(data.time, 0, 8))
+        && (!('merchant' in data) || isBoundedString(data.merchant, 0, 80))
+        && isBoundedString(data.description, 1, 240)
+        && (!('paymentMethod' in data) || isBoundedString(data.paymentMethod, 0, 40))
+        && data.source in ['manual', 'ai_text', 'receipt_ocr', 'recurring', 'csv_import']
+        && (!('tags' in data) || isValidTags(data.tags))
+        && (!('idempotencyKey' in data) || isBoundedString(data.idempotencyKey, 0, 100))
+        && (!('reversedAt' in data) || data.reversedAt is timestamp)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBudget(data, userId) {
+      return data.ownerId == userId
+        && isBoundedString(data.name, 1, 60)
+        && (!('categoryId' in data) || isBoundedString(data.categoryId, 0, 128))
+        && (!('categoryName' in data) || isBoundedString(data.categoryName, 0, 60))
+        && data.period in ['daily', 'weekly', 'monthly', 'annual']
+        && isMonthKey(data.monthKey)
+        && data.limitAmount is int && data.limitAmount > 0 && data.limitAmount <= 10000000000000
+        && data.alertThreshold is int && data.alertThreshold >= 10 && data.alertThreshold <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGoal(data, userId) {
+      return data.ownerId == userId
+        && isBoundedString(data.name, 1, 80)
+        && data.targetAmount is int && data.targetAmount > 0 && data.targetAmount <= 10000000000000
+        && data.currentAmount is int && data.currentAmount >= 0 && data.currentAmount <= 10000000000000
+        && isDateString(data.targetDate)
+        && data.priority in ['low', 'medium', 'high']
+        && data.scheduleType in ['daily', 'weekly', 'monthly']
+        && (!('walletId' in data) || isBoundedString(data.walletId, 0, 128))
+        && (!('description' in data) || isBoundedString(data.description, 0, 240))
+        && data.status in ['active', 'completed', 'paused']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRecurring(data, userId) {
+      return data.ownerId == userId
+        && isBoundedString(data.name, 1, 80)
+        && data.type in ['income', 'expense']
+        && data.amount is int && data.amount > 0 && data.amount <= 10000000000000
+        && isValidId(data.walletId)
+        && (!('categoryId' in data) || isBoundedString(data.categoryId, 0, 128))
+        && (!('categoryName' in data) || isBoundedString(data.categoryName, 0, 60))
+        && data.frequency in ['daily', 'weekly', 'monthly', 'yearly']
+        && isDateString(data.nextDueDate)
+        && data.status in ['active', 'paused']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAiMessage(data, userId) {
+      return data.ownerId == userId
+        && data.role in ['user', 'assistant']
+        && isBoundedString(data.content, 1, 4000)
+        && data.createdAt is timestamp;
+    }
+
+    // --- New Ecosystem Entity Validation Blueprints ---
+    function isValidNotification(data, userId) {
+      return data.ownerId == userId
+        && isBoundedString(data.title, 1, 100)
+        && isBoundedString(data.body, 1, 300)
+        && data.category in ['budget', 'recurring', 'social', 'shared_savings', 'system']
+        && data.isRead is bool
+        && (!('linkView' in data) || isBoundedString(data.linkView, 0, 40))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidExportRecord(data, userId) {
+      return data.ownerId == userId
+        && data.format in ['pdf', 'xlsx', 'csv', 'json']
+        && isBoundedString(data.scope, 1, 80)
+        && data.itemCount is int && data.itemCount >= 0 && data.itemCount <= 100000
+        && isBoundedString(data.fileName, 1, 120)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidWatchlistItem(data, userId) {
+      return data.ownerId == userId
+        && isBoundedString(data.symbol, 1, 40)
+        && isBoundedString(data.displayName, 1, 80)
+        && isBoundedString(data.exchange, 1, 30)
+        && data.category in ['fx', 'index', 'stock', 'commodity', 'crypto']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPublicProfile(data, userId) {
+      return data.uid == userId
+        && isBoundedString(data.username, 3, 32)
+        && data.username.matches('^[a-z0-9_]+$')
+        && isBoundedString(data.displayName, 1, 80)
+        && (!('bio' in data) || isBoundedString(data.bio, 0, 240))
+        && (!('interests' in data) || isValidTags(data.interests))
+        && (!('photoUrl' in data) || isBoundedString(data.photoUrl, 0, 400))
+        && data.showActivityStatus is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFriendRequest(data) {
+      return isValidId(data.fromUid)
+        && isValidId(data.toUid)
+        && data.fromUid != data.toUid
+        && isBoundedString(data.fromName, 1, 80)
+        && isBoundedString(data.toName, 1, 80)
+        && data.status in ['pending', 'accepted', 'declined']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFriendship(data) {
+      return data.memberIds is list
+        && data.memberIds.size() == 2
+        && data.memberIds[0] is string
+        && data.memberIds[1] is string
+        && data.memberIds[0] != data.memberIds[1]
+        && data.names is map
+        && data.createdAt is timestamp;
+    }
+
+    function isValidUserBlock(data) {
+      return isValidId(data.blockerUid)
+        && isValidId(data.blockedUid)
+        && data.blockerUid != data.blockedUid
+        && data.createdAt is timestamp;
+    }
+
+    function isValidConversation(data) {
+      return data.type in ['direct', 'group']
+        && isBoundedString(data.title, 1, 80)
+        && isValidMemberList(data.memberIds, 25)
+        && data.memberNames is map
+        && (!('lastMessageText' in data) || isBoundedString(data.lastMessageText, 0, 160))
+        && (!('lastMessageSenderId' in data) || isBoundedString(data.lastMessageSenderId, 0, 128))
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data, convId) {
+      return data.conversationId == convId
+        && isValidId(data.senderId)
+        && isBoundedString(data.senderName, 1, 80)
+        && isBoundedString(data.text, 1, 2000)
+        && (!('replyToText' in data) || isBoundedString(data.replyToText, 0, 200))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSocialPost(data) {
+      return isValidId(data.authorId)
+        && isBoundedString(data.authorName, 1, 80)
+        && (!('authorUsername' in data) || isBoundedString(data.authorUsername, 0, 32))
+        && isBoundedString(data.content, 1, 2000)
+        && data.category in ['tips', 'milestone', 'diskusi', 'edukasi']
+        && data.visibility in ['public', 'friends', 'private']
+        && (!('tags' in data) || isValidTags(data.tags))
+        && data.likesCount is int && data.likesCount >= 0 && data.likesCount <= 1000000
+        && data.commentsCount is int && data.commentsCount >= 0 && data.commentsCount <= 1000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPostComment(data, postId) {
+      return data.postId == postId
+        && isValidId(data.authorId)
+        && isBoundedString(data.authorName, 1, 80)
+        && isBoundedString(data.content, 1, 600)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidContentReport(data) {
+      return isValidId(data.reporterId)
+        && data.targetType in ['post', 'comment', 'user', 'message']
+        && isValidId(data.targetId)
+        && isBoundedString(data.reason, 3, 300)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSavingsGroup(data) {
+      return isBoundedString(data.name, 1, 80)
+        && (!('description' in data) || isBoundedString(data.description, 0, 300))
+        && isValidId(data.ownerId)
+        && data.currency in ['IDR', 'JPY', 'USD']
+        && data.targetAmount is int && data.targetAmount > 0 && data.targetAmount <= 10000000000000
+        && data.approvedBalance is int && data.approvedBalance >= 0 && data.approvedBalance <= 10000000000000
+        && data.committedTotal is int && data.committedTotal >= 0 && data.committedTotal <= 10000000000000
+        && isDateString(data.targetDate)
+        && isValidMemberList(data.memberIds, 25)
+        && data.status in ['active', 'completed', 'archived']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGroupMember(data, groupId, memberId) {
+      return data.groupId == groupId
+        && data.uid == memberId
+        && isBoundedString(data.displayName, 1, 80)
+        && data.role in ['owner', 'admin', 'treasurer', 'member', 'viewer']
+        && data.joinedAt is timestamp;
+    }
+
+    function isValidGroupInvitation(data, groupId) {
+      return data.groupId == groupId
+        && isBoundedString(data.groupName, 1, 80)
+        && isValidId(data.fromUid)
+        && isBoundedString(data.fromName, 1, 80)
+        && isValidId(data.toUid)
+        && data.role in ['admin', 'treasurer', 'member', 'viewer']
+        && data.status in ['pending', 'accepted', 'declined']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGroupContribution(data, groupId) {
+      return data.groupId == groupId
+        && isValidId(data.memberUid)
+        && isBoundedString(data.memberName, 1, 80)
+        && data.kind in ['commitment', 'deposit', 'withdrawal']
+        && data.amount is int && data.amount > 0 && data.amount <= 10000000000000
+        && isBoundedString(data.note, 0, 240)
+        && isDateString(data.date)
+        && data.status in ['pending', 'approved', 'rejected', 'reversed']
+        && (!('reviewedBy' in data) || isValidId(data.reviewedBy))
+        && (!('reviewedAt' in data) || data.reviewedAt is timestamp)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidGroupAuditLog(data, groupId) {
+      return data.groupId == groupId
+        && isValidId(data.actorUid)
+        && isBoundedString(data.actorName, 1, 80)
+        && isBoundedString(data.action, 1, 60)
+        && isBoundedString(data.detail, 1, 300)
+        && data.createdAt is timestamp;
+    }
+
+    // --- V4 Validation Helpers ---
+    function isOptionalMoney(val) {
+      return val == null || (val is int && val >= 0 && val <= 10000000000000);
+    }
+
+    function isValidReceiptEvidence(data, userId) {
+      return data.ownerId == userId
+        && (!('linkedTxId' in data) || isBoundedString(data.linkedTxId, 1, 100))
+        && isBoundedString(data.merchant, 1, 100)
+        && (data.docDate == null || isDateString(data.docDate))
+        && (data.docTime == null || isBoundedString(data.docTime, 0, 8))
+        && (data.referenceNumber == null || isBoundedString(data.referenceNumber, 0, 60))
+        && (data.currency == null || data.currency in ['IDR', 'JPY', 'USD'])
+        && isOptionalMoney(data.subtotal)
+        && isOptionalMoney(data.tax)
+        && isOptionalMoney(data.discount)
+        && isOptionalMoney(data.serviceFee)
+        && isOptionalMoney(data.grandTotal)
+        && (data.paymentMethod == null || isBoundedString(data.paymentMethod, 0, 40))
+        && data.suggestedType in ['income', 'expense', 'transfer']
+        && isBoundedString(data.suggestedCategory, 1, 60)
+        && data.ocrEngine in ['tesseract_local', 'hybrid_ocr_ai', 'gemini_vision']
+        && isBoundedString(data.rawTextExcerpt, 0, 1500)
+        && isBoundedString(data.imageFingerprint, 0, 64)
+        && data.verificationState in ['extracted_unverified', 'user_confirmed']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidFamilyPerms(data, groupId, memberUid) {
+      return data.uid == memberUid
+        && data.groupId == groupId
+        && data.privacyScope in ['private', 'family_visible', 'shared_goal']
+        && data.canViewGoals is bool
+        && data.canViewContributions is bool
+        && data.canContribute is bool
+        && data.canViewDashboard is bool
+        && data.canComment is bool
+        && data.canReceiveNotifications is bool
+        && data.canExportReport is bool
+        && data.sharePersonalBalanceSummary is bool
+        && (data.revokedAt == null || data.revokedAt is timestamp)
+        && data.updatedAt is timestamp;
+    }
+
+    function isRevokedFamilyPerms(data) {
+      return data.privacyScope == 'private'
+        && data.canViewGoals == false
+        && data.canViewContributions == false
+        && data.canContribute == false
+        && data.canViewDashboard == false
+        && data.canComment == false
+        && data.canReceiveNotifications == false
+        && data.canExportReport == false
+        && data.sharePersonalBalanceSummary == false
+        && data.revokedAt == request.time;
+    }
+
+    function isValidFamilyPost(data, groupId) {
+      return data.groupId == groupId
+        && isValidId(data.authorUid)
+        && isBoundedString(data.authorName, 1, 80)
+        && data.kind in ['milestone', 'contribution', 'reminder', 'update']
+        && isBoundedString(data.content, 1, 800)
+        && data.likesCount is int && data.likesCount >= 0 && data.likesCount <= 1000000
+        && data.createdAt is timestamp;
+    }
+
+    // --- User Profile (PII strictly owner-only) ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && incoming().keys().hasAll(['uid', 'email', 'displayName', 'theme', 'savingsStrategy', 'monthlyReserveTarget', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['uid', 'email', 'displayName', 'theme', 'savingsStrategy', 'monthlyReserveTarget', 'developerCredit', 'visibleWidgets', 'createdAt', 'updatedAt'])
+        && isValidUserProfile(incoming(), userId)
+        && incoming().email == request.auth.token.email
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'theme', 'savingsStrategy', 'monthlyReserveTarget', 'developerCredit', 'visibleWidgets', 'updatedAt']);
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId);
+
+      // --- Wallets ---
+      match /wallets/{walletId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(walletId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(walletId)
+          && incoming().keys().hasAll(['ownerId', 'name', 'type', 'balance', 'openingBalance', 'isArchived', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'name', 'type', 'balance', 'openingBalance', 'institution', 'isArchived', 'createdAt', 'updatedAt'])
+          && isValidWallet(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(walletId)
+          && isValidWallet(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'type', 'institution', 'isArchived', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['balance', 'openingBalance', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['balance', 'updatedAt'])
+          );
+        allow delete: if isVerifiedOwner(userId) && isValidId(walletId) && existing().balance == 0;
+      }
+
+      // --- Categories ---
+      match /categories/{categoryId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(categoryId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(categoryId)
+          && incoming().keys().hasAll(['ownerId', 'name', 'type', 'isEssential', 'createdAt'])
+          && incoming().keys().hasOnly(['ownerId', 'name', 'type', 'isEssential', 'createdAt'])
+          && isValidCategory(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(categoryId)
+          && isValidCategory(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'isEssential']);
+        allow delete: if isVerifiedOwner(userId) && isValidId(categoryId);
+      }
+
+      // --- Transactions (Immutable ledger; only posted -> reversed allowed) ---
+      match /transactions/{txId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(txId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(txId)
+          && incoming().keys().hasAll(['ownerId', 'type', 'status', 'amount', 'walletId', 'date', 'description', 'source', 'createdAt'])
+          && incoming().keys().hasOnly(['ownerId', 'type', 'status', 'amount', 'walletId', 'toWalletId', 'goalId', 'categoryId', 'categoryName', 'date', 'time', 'merchant', 'description', 'paymentMethod', 'source', 'tags', 'idempotencyKey', 'createdAt'])
+          && incoming().status == 'posted'
+          && isValidTransaction(incoming(), userId)
+          && incoming().createdAt == request.time
+          && existsAfter(/databases/$(database)/documents/users/$(userId)/wallets/$(incoming().walletId))
+          && (!('toWalletId' in incoming()) || existsAfter(/databases/$(database)/documents/users/$(userId)/wallets/$(incoming().toWalletId)))
+          && (!('goalId' in incoming()) || existsAfter(/databases/$(database)/documents/users/$(userId)/goals/$(incoming().goalId)));
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(txId)
+          && isValidTransaction(incoming(), userId)
+          && existing().status == 'posted'
+          && incoming().status == 'reversed'
+          && incoming().ownerId == existing().ownerId
+          && incoming().amount == existing().amount
+          && incoming().walletId == existing().walletId
+          && incoming().type == existing().type
+          && incoming().date == existing().date
+          && incoming().description == existing().description
+          && incoming().source == existing().source
+          && incoming().createdAt == existing().createdAt
+          && incoming().reversedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reversedAt']);
+        allow delete: if false;
+      }
+
+      // --- Budgets ---
+      match /budgets/{budgetId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(budgetId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(budgetId)
+          && incoming().keys().hasAll(['ownerId', 'name', 'period', 'monthKey', 'limitAmount', 'alertThreshold', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'name', 'categoryId', 'categoryName', 'period', 'monthKey', 'limitAmount', 'alertThreshold', 'createdAt', 'updatedAt'])
+          && isValidBudget(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(budgetId)
+          && isValidBudget(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'categoryId', 'categoryName', 'period', 'monthKey', 'limitAmount', 'alertThreshold', 'updatedAt']);
+        allow delete: if isVerifiedOwner(userId) && isValidId(budgetId);
+      }
+
+      // --- Savings Goals ---
+      match /goals/{goalId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(goalId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(goalId)
+          && incoming().keys().hasAll(['ownerId', 'name', 'targetAmount', 'currentAmount', 'targetDate', 'priority', 'scheduleType', 'status', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'name', 'targetAmount', 'currentAmount', 'targetDate', 'priority', 'scheduleType', 'walletId', 'description', 'status', 'createdAt', 'updatedAt'])
+          && isValidGoal(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(goalId)
+          && isValidGoal(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'targetAmount', 'targetDate', 'priority', 'scheduleType', 'walletId', 'description', 'status', 'updatedAt']) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['currentAmount', 'status', 'updatedAt'])
+          );
+        allow delete: if isVerifiedOwner(userId) && isValidId(goalId);
+      }
+
+      // --- Recurring Rules ---
+      match /recurring/{ruleId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(ruleId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(ruleId)
+          && incoming().keys().hasAll(['ownerId', 'name', 'type', 'amount', 'walletId', 'frequency', 'nextDueDate', 'status', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'name', 'type', 'amount', 'walletId', 'categoryId', 'categoryName', 'frequency', 'nextDueDate', 'status', 'createdAt', 'updatedAt'])
+          && isValidRecurring(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(ruleId)
+          && isValidRecurring(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'type', 'amount', 'walletId', 'categoryId', 'categoryName', 'frequency', 'nextDueDate', 'status', 'updatedAt']);
+        allow delete: if isVerifiedOwner(userId) && isValidId(ruleId);
+      }
+
+      // --- AI Conversation Messages ---
+      match /ai_messages/{messageId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(messageId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(messageId)
+          && incoming().keys().hasAll(['ownerId', 'role', 'content', 'createdAt'])
+          && incoming().keys().hasOnly(['ownerId', 'role', 'content', 'createdAt'])
+          && isValidAiMessage(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId) && isValidId(messageId);
+      }
+
+      // --- Notifications ---
+      match /notifications/{notifId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(notifId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(notifId)
+          && incoming().keys().hasAll(['ownerId', 'title', 'body', 'category', 'isRead', 'createdAt'])
+          && incoming().keys().hasOnly(['ownerId', 'title', 'body', 'category', 'isRead', 'linkView', 'createdAt'])
+          && isValidNotification(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(notifId)
+          && isValidNotification(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['isRead']);
+        allow delete: if isVerifiedOwner(userId) && isValidId(notifId);
+      }
+
+      // --- Export History ---
+      match /exports/{exportId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(exportId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(exportId)
+          && incoming().keys().hasAll(['ownerId', 'format', 'scope', 'itemCount', 'fileName', 'createdAt'])
+          && incoming().keys().hasOnly(['ownerId', 'format', 'scope', 'itemCount', 'fileName', 'createdAt'])
+          && isValidExportRecord(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId) && isValidId(exportId);
+      }
+
+      // --- Global Finance Watchlist ---
+      match /watchlists/{symbolId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(symbolId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(symbolId)
+          && incoming().keys().hasAll(['ownerId', 'symbol', 'displayName', 'exchange', 'category', 'createdAt'])
+          && incoming().keys().hasOnly(['ownerId', 'symbol', 'displayName', 'exchange', 'category', 'createdAt'])
+          && isValidWatchlistItem(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId) && isValidId(symbolId);
+      }
+
+      // --- V2.0 Financial Research Notebook ---
+      match /research_notes/{noteId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(noteId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(noteId)
+          && incoming().keys().hasAll(['ownerId', 'title', 'category', 'agentId', 'period', 'summary', 'confidence', 'modelVersion', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'title', 'category', 'agentId', 'period', 'summary', 'verifiedFacts', 'calculatedMetrics', 'estimates', 'risks', 'recommendations', 'sources', 'tags', 'confidence', 'modelVersion', 'personalNotes', 'createdAt', 'updatedAt'])
+          && incoming().ownerId == userId
+          && incoming().title is string && incoming().title.size() >= 1 && incoming().title.size() <= 120
+          && incoming().category in ['cashflow', 'savings', 'macro', 'micro', 'fx', 'market', 'education', 'briefing']
+          && incoming().agentId is string && incoming().agentId.size() >= 1 && incoming().agentId.size() <= 60
+          && incoming().period is string && incoming().period.size() >= 1 && incoming().period.size() <= 40
+          && incoming().summary is string && incoming().summary.size() >= 1 && incoming().summary.size() <= 2000
+          && incoming().confidence in ['Tinggi', 'Sedang', 'Rendah']
+          && incoming().modelVersion is string && incoming().modelVersion.size() <= 60
+          && (!('personalNotes' in incoming()) || (incoming().personalNotes is string && incoming().personalNotes.size() <= 1500))
+          && (!('verifiedFacts' in incoming()) || (incoming().verifiedFacts is list && incoming().verifiedFacts.size() <= 15))
+          && (!('calculatedMetrics' in incoming()) || (incoming().calculatedMetrics is list && incoming().calculatedMetrics.size() <= 15))
+          && (!('estimates' in incoming()) || (incoming().estimates is list && incoming().estimates.size() <= 15))
+          && (!('risks' in incoming()) || (incoming().risks is list && incoming().risks.size() <= 15))
+          && (!('recommendations' in incoming()) || (incoming().recommendations is list && incoming().recommendations.size() <= 15))
+          && (!('sources' in incoming()) || (incoming().sources is list && incoming().sources.size() <= 12))
+          && (!('tags' in incoming()) || (incoming().tags is list && incoming().tags.size() <= 10))
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(noteId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['personalNotes', 'updatedAt'])
+          && incoming().personalNotes is string && incoming().personalNotes.size() <= 1500
+          && incoming().updatedAt == request.time;
+        allow delete: if isVerifiedOwner(userId) && isValidId(noteId);
+      }
+
+      // --- V2.0 Studio Saved Themes & Layouts ---
+      match /studio_themes/{themeId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(themeId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(themeId)
+          && incoming().keys().hasAll(['ownerId', 'name', 'basePreset', 'category', 'tokens', 'widgetLayout', 'density', 'schemaVersion', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'name', 'basePreset', 'category', 'tokens', 'widgetLayout', 'density', 'isFavorite', 'schemaVersion', 'createdAt', 'updatedAt'])
+          && incoming().ownerId == userId
+          && incoming().name is string && incoming().name.size() >= 1 && incoming().name.size() <= 60
+          && incoming().basePreset in ['light', 'dark', 'oled', 'editorial', 'burgundy', 'custom']
+          && incoming().category is string && incoming().category.size() <= 40
+          && incoming().tokens is map && incoming().tokens.keys().size() <= 16
+          && incoming().widgetLayout is list && incoming().widgetLayout.size() <= 12
+          && incoming().density in ['compact', 'comfortable']
+          && incoming().schemaVersion is int && incoming().schemaVersion >= 1 && incoming().schemaVersion <= 10
+          && (!('isFavorite' in incoming()) || incoming().isFavorite is bool)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(themeId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'tokens', 'widgetLayout', 'density', 'isFavorite', 'updatedAt'])
+          && incoming().updatedAt == request.time;
+        allow delete: if isVerifiedOwner(userId) && isValidId(themeId);
+      }
+
+      // --- V2.0 Threshold Alert Rules ---
+      match /alert_rules/{ruleId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(ruleId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(ruleId)
+          && incoming().keys().hasAll(['ownerId', 'name', 'kind', 'thresholdValue', 'enabled', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['ownerId', 'name', 'kind', 'pair', 'thresholdValue', 'enabled', 'createdAt', 'updatedAt'])
+          && incoming().ownerId == userId
+          && incoming().name is string && incoming().name.size() >= 1 && incoming().name.size() <= 80
+          && incoming().kind in ['fx_above', 'fx_below', 'savings_behind', 'budget_pct']
+          && (!('pair' in incoming()) || incoming().pair in ['USDIDR', 'JPYIDR', 'USDJPY'])
+          && incoming().thresholdValue is int && incoming().thresholdValue > 0 && incoming().thresholdValue <= 1000000000
+          && incoming().enabled is bool
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(ruleId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['enabled', 'thresholdValue', 'name', 'updatedAt'])
+          && incoming().enabled is bool
+          && incoming().name is string && incoming().name.size() >= 1 && incoming().name.size() <= 80
+          && incoming().thresholdValue is int && incoming().thresholdValue > 0 && incoming().thresholdValue <= 1000000000
+          && incoming().updatedAt == request.time;
+        allow delete: if isVerifiedOwner(userId) && isValidId(ruleId);
+      }
+
+      // --- V2.0 AI Usage Audit Logs (Append-only metadata, zero raw sensitive tx) ---
+      match /ai_usage_logs/{logId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(logId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(logId)
+          && incoming().keys().hasAll(['ownerId', 'agentId', 'provider', 'dataScope', 'status', 'createdAt'])
+          && incoming().keys().hasOnly(['ownerId', 'agentId', 'provider', 'dataScope', 'status', 'createdAt'])
+          && incoming().ownerId == userId
+          && incoming().agentId is string && incoming().agentId.size() >= 1 && incoming().agentId.size() <= 60
+          && incoming().provider is string && incoming().provider.size() >= 1 && incoming().provider.size() <= 40
+          && incoming().dataScope is string && incoming().dataScope.size() >= 1 && incoming().dataScope.size() <= 100
+          && incoming().status in ['ok', 'error']
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId) && isValidId(logId);
+      }
+
+      // --- V4 Receipt Evidence Archive (Metadata & SHA-256 fingerprint only; NO raw images) ---
+      match /receipt_evidence/{evidenceId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(evidenceId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(evidenceId)
+          && incoming().keys().hasAll(['ownerId', 'merchant', 'docDate', 'docTime', 'referenceNumber', 'currency', 'subtotal', 'tax', 'discount', 'serviceFee', 'grandTotal', 'paymentMethod', 'suggestedType', 'suggestedCategory', 'ocrEngine', 'rawTextExcerpt', 'imageFingerprint', 'verificationState', 'createdAt'])
+          && incoming().keys().hasOnly(['ownerId', 'linkedTxId', 'merchant', 'docDate', 'docTime', 'referenceNumber', 'currency', 'subtotal', 'tax', 'discount', 'serviceFee', 'grandTotal', 'paymentMethod', 'suggestedType', 'suggestedCategory', 'ocrEngine', 'rawTextExcerpt', 'imageFingerprint', 'verificationState', 'createdAt'])
+          && isValidReceiptEvidence(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId) && isValidId(evidenceId);
+      }
+    }
+
+    // --- Public Social Profiles (Split Collection: ZERO email, balance, or private data) ---
+    match /public_profiles/{userId} {
+      allow get: if isSignedIn() && isValidId(userId);
+      allow list: if isSignedIn() && resource.data.uid is string && resource.data.username is string;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && incoming().keys().hasAll(['uid', 'username', 'displayName', 'showActivityStatus', 'updatedAt'])
+        && incoming().keys().hasOnly(['uid', 'username', 'displayName', 'bio', 'interests', 'photoUrl', 'showActivityStatus', 'updatedAt'])
+        && isValidPublicProfile(incoming(), userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidPublicProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['username', 'displayName', 'bio', 'interests', 'photoUrl', 'showActivityStatus', 'updatedAt']);
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId);
+    }
+
+    // --- Friend Requests ---
+    match /friend_requests/{reqId} {
+      allow get: if isSignedIn() && isValidId(reqId) && (existing().fromUid == request.auth.uid || existing().toUid == request.auth.uid);
+      allow list: if isSignedIn() && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
+      allow create: if isVerified()
+        && isValidId(reqId)
+        && incoming().keys().hasAll(['fromUid', 'toUid', 'fromName', 'toName', 'status', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['fromUid', 'toUid', 'fromName', 'toName', 'status', 'createdAt', 'updatedAt'])
+        && incoming().fromUid == request.auth.uid
+        && incoming().status == 'pending'
+        && isValidFriendRequest(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(reqId)
+        && isValidFriendRequest(incoming())
+        && existing().status == 'pending'
+        && existing().toUid == request.auth.uid
+        && incoming().status in ['accepted', 'declined']
+        && incoming().fromUid == existing().fromUid
+        && incoming().toUid == existing().toUid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isVerified() && isValidId(reqId) && (existing().fromUid == request.auth.uid || existing().toUid == request.auth.uid);
+    }
+
+    // --- Friendships ---
+    match /friendships/{pairId} {
+      allow get: if isSignedIn() && isValidId(pairId) && request.auth.uid in existing().memberIds;
+      allow list: if isSignedIn() && request.auth.uid in resource.data.memberIds;
+      allow create: if isVerified()
+        && isValidId(pairId)
+        && incoming().keys().hasAll(['memberIds', 'names', 'createdAt'])
+        && incoming().keys().hasOnly(['memberIds', 'names', 'createdAt'])
+        && request.auth.uid in incoming().memberIds
+        && isValidFriendship(incoming())
+        && pairId == incoming().memberIds[0] + '_' + incoming().memberIds[1]
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(pairId) && request.auth.uid in existing().memberIds;
+    }
+
+    // --- User Blocks ---
+    match /user_blocks/{blockId} {
+      allow get: if isSignedIn() && isValidId(blockId) && existing().blockerUid == request.auth.uid;
+      allow list: if isSignedIn() && resource.data.blockerUid == request.auth.uid;
+      allow create: if isVerified()
+        && isValidId(blockId)
+        && incoming().keys().hasAll(['blockerUid', 'blockedUid', 'createdAt'])
+        && incoming().keys().hasOnly(['blockerUid', 'blockedUid', 'createdAt'])
+        && incoming().blockerUid == request.auth.uid
+        && isValidUserBlock(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(blockId) && existing().blockerUid == request.auth.uid;
+    }
+
+    // --- Conversations & Realtime Messages ---
+    match /conversations/{convId} {
+      allow get: if isSignedIn() && isValidId(convId) && request.auth.uid in existing().memberIds;
+      allow list: if isSignedIn() && request.auth.uid in resource.data.memberIds;
+      allow create: if isVerified()
+        && isValidId(convId)
+        && incoming().keys().hasAll(['type', 'title', 'memberIds', 'memberNames', 'createdBy', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['type', 'title', 'memberIds', 'memberNames', 'lastMessageText', 'lastMessageSenderId', 'createdBy', 'createdAt', 'updatedAt'])
+        && incoming().createdBy == request.auth.uid
+        && request.auth.uid in incoming().memberIds
+        && isValidConversation(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(convId)
+        && request.auth.uid in existing().memberIds
+        && isValidConversation(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['lastMessageText', 'lastMessageSenderId', 'updatedAt']);
+      allow delete: if false;
+
+      match /messages/{msgId} {
+        allow get: if isValidId(convId) && isValidId(msgId) && isConversationMember(convId);
+        allow list: if isValidId(convId) && isConversationMember(convId) && resource.data.conversationId == convId;
+        allow create: if isVerified()
+          && isValidId(convId)
+          && isValidId(msgId)
+          && isConversationMember(convId)
+          && incoming().keys().hasAll(['conversationId', 'senderId', 'senderName', 'text', 'createdAt'])
+          && incoming().keys().hasOnly(['conversationId', 'senderId', 'senderName', 'text', 'replyToText', 'createdAt'])
+          && incoming().senderId == request.auth.uid
+          && isValidChatMessage(incoming(), convId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+
+    // --- Community Posts & Comments ---
+    match /posts/{postId} {
+      allow get: if isSignedIn() && isValidId(postId) && (existing().visibility == 'public' || existing().authorId == request.auth.uid);
+      allow list: if isSignedIn() && (resource.data.visibility == 'public' || resource.data.authorId == request.auth.uid);
+      allow create: if isVerified()
+        && isValidId(postId)
+        && incoming().keys().hasAll(['authorId', 'authorName', 'content', 'category', 'visibility', 'likesCount', 'commentsCount', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['authorId', 'authorName', 'authorUsername', 'content', 'category', 'visibility', 'tags', 'likesCount', 'commentsCount', 'createdAt', 'updatedAt'])
+        && incoming().authorId == request.auth.uid
+        && incoming().likesCount == 0
+        && incoming().commentsCount == 0
+        && isValidSocialPost(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(postId)
+        && isValidSocialPost(incoming())
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (existing().authorId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['content', 'category', 'visibility', 'tags', 'updatedAt'])) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['likesCount', 'updatedAt']) && incoming().likesCount == existing().likesCount + 1) ||
+          (incoming().diff(existing()).affectedKeys().hasOnly(['commentsCount', 'updatedAt']) && incoming().commentsCount == existing().commentsCount + 1)
+        );
+      allow delete: if isVerified() && isValidId(postId) && existing().authorId == request.auth.uid;
+
+      match /comments/{commentId} {
+        allow get: if isSignedIn() && isValidId(postId) && isValidId(commentId)
+          && (get(/databases/$(database)/documents/posts/$(postId)).data.visibility == 'public'
+              || get(/databases/$(database)/documents/posts/$(postId)).data.authorId == request.auth.uid);
+        allow list: if isSignedIn() && isValidId(postId) && resource.data.postId == postId
+          && (get(/databases/$(database)/documents/posts/$(postId)).data.visibility == 'public'
+              || get(/databases/$(database)/documents/posts/$(postId)).data.authorId == request.auth.uid);
+        allow create: if isVerified()
+          && isValidId(postId)
+          && isValidId(commentId)
+          && exists(/databases/$(database)/documents/posts/$(postId))
+          && incoming().keys().hasAll(['postId', 'authorId', 'authorName', 'content', 'createdAt'])
+          && incoming().keys().hasOnly(['postId', 'authorId', 'authorName', 'content', 'createdAt'])
+          && incoming().authorId == request.auth.uid
+          && isValidPostComment(incoming(), postId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isVerified() && isValidId(postId) && isValidId(commentId) && existing().authorId == request.auth.uid;
+      }
+    }
+
+    // --- Content Reports (Create-only from client) ---
+    match /content_reports/{reportId} {
+      allow read: if false;
+      allow create: if isVerified()
+        && isValidId(reportId)
+        && incoming().keys().hasAll(['reporterId', 'targetType', 'targetId', 'reason', 'createdAt'])
+        && incoming().keys().hasOnly(['reporterId', 'targetType', 'targetId', 'reason', 'createdAt'])
+        && incoming().reporterId == request.auth.uid
+        && isValidContentReport(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // --- UANG KAS Shared Savings ---
+    match /savings_groups/{groupId} {
+      allow get: if isSignedIn() && isValidId(groupId) && request.auth.uid in existing().memberIds;
+      allow list: if isSignedIn() && request.auth.uid in resource.data.memberIds;
+      allow create: if isVerified()
+        && isValidId(groupId)
+        && incoming().keys().hasAll(['name', 'ownerId', 'currency', 'targetAmount', 'approvedBalance', 'committedTotal', 'targetDate', 'memberIds', 'status', 'createdAt', 'updatedAt'])
+        && incoming().keys().hasOnly(['name', 'description', 'ownerId', 'currency', 'targetAmount', 'approvedBalance', 'committedTotal', 'targetDate', 'memberIds', 'status', 'createdAt', 'updatedAt'])
+        && incoming().ownerId == request.auth.uid
+        && request.auth.uid in incoming().memberIds
+        && incoming().approvedBalance == 0
+        && incoming().committedTotal == 0
+        && isValidSavingsGroup(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified()
+        && isValidId(groupId)
+        && isValidSavingsGroup(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isGroupAdmin(groupId) && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'description', 'targetAmount', 'targetDate', 'status', 'updatedAt'])) ||
+          (isGroupAdmin(groupId) && incoming().diff(existing()).affectedKeys().hasOnly(['memberIds', 'updatedAt'])) ||
+          (isGroupApprover(groupId) && incoming().diff(existing()).affectedKeys().hasOnly(['approvedBalance', 'committedTotal', 'updatedAt'])) ||
+          (isGroupMember(groupId) && incoming().diff(existing()).affectedKeys().hasOnly(['committedTotal', 'updatedAt'])) ||
+          (
+            incoming().diff(existing()).affectedKeys().hasOnly(['memberIds', 'updatedAt'])
+            && request.auth.uid in incoming().memberIds
+            && incoming().memberIds.hasAll(existing().memberIds)
+            && incoming().memberIds.size() == existing().memberIds.size() + 1
+            && exists(/databases/$(database)/documents/savings_groups/$(groupId)/invitations/$(request.auth.uid))
+            && get(/databases/$(database)/documents/savings_groups/$(groupId)/invitations/$(request.auth.uid)).data.status == 'pending'
+          )
+        );
+      allow delete: if isVerified() && isValidId(groupId) && existing().ownerId == request.auth.uid;
+
+      match /members/{memberId} {
+        allow get: if isSignedIn() && isValidId(groupId) && isValidId(memberId) && (isGroupMember(groupId) || request.auth.uid == memberId);
+        allow list: if isSignedIn() && isValidId(groupId) && isGroupMember(groupId) && resource.data.groupId == groupId;
+        allow create: if isVerified()
+          && isValidId(groupId)
+          && isValidId(memberId)
+          && isValidGroupMember(incoming(), groupId, memberId)
+          && incoming().keys().hasAll(['groupId', 'uid', 'displayName', 'role', 'joinedAt'])
+          && incoming().keys().hasOnly(['groupId', 'uid', 'displayName', 'role', 'joinedAt'])
+          && incoming().joinedAt == request.time
+          && (
+            (memberId == request.auth.uid && incoming().role == 'owner' && getAfter(/databases/$(database)/documents/savings_groups/$(groupId)).data.ownerId == request.auth.uid) ||
+            (
+              memberId == request.auth.uid
+              && exists(/databases/$(database)/documents/savings_groups/$(groupId)/invitations/$(request.auth.uid))
+              && get(/databases/$(database)/documents/savings_groups/$(groupId)/invitations/$(request.auth.uid)).data.status == 'pending'
+              && incoming().role == get(/databases/$(database)/documents/savings_groups/$(groupId)/invitations/$(request.auth.uid)).data.role
+            ) ||
+            isGroupAdmin(groupId)
+          );
+        allow update: if isVerified()
+          && isValidId(groupId)
+          && isValidId(memberId)
+          && isGroupAdmin(groupId)
+          && isValidGroupMember(incoming(), groupId, memberId)
+          && incoming().uid == existing().uid
+          && incoming().joinedAt == existing().joinedAt
+          && incoming().role != 'owner'
+          && incoming().diff(existing()).affectedKeys().hasOnly(['role']);
+        allow delete: if isVerified() && isValidId(groupId) && isValidId(memberId) && isGroupAdmin(groupId) && existing().role != 'owner';
+      }
+
+      match /invitations/{invId} {
+        allow get: if isSignedIn() && isValidId(groupId) && isValidId(invId) && (existing().toUid == request.auth.uid || existing().fromUid == request.auth.uid || isGroupAdmin(groupId));
+        allow list: if isSignedIn() && isValidId(groupId) && resource.data.groupId == groupId && (resource.data.toUid == request.auth.uid || isGroupAdmin(groupId));
+        allow create: if isVerified()
+          && isValidId(groupId)
+          && isValidId(invId)
+          && isGroupAdmin(groupId)
+          && incoming().keys().hasAll(['groupId', 'groupName', 'fromUid', 'fromName', 'toUid', 'role', 'status', 'createdAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['groupId', 'groupName', 'fromUid', 'fromName', 'toUid', 'role', 'status', 'createdAt', 'updatedAt'])
+          && incoming().fromUid == request.auth.uid
+          && incoming().status == 'pending'
+          && isValidGroupInvitation(incoming(), groupId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isVerified()
+          && isValidId(groupId)
+          && isValidId(invId)
+          && existing().status == 'pending'
+          && existing().toUid == request.auth.uid
+          && isValidGroupInvitation(incoming(), groupId)
+          && incoming().status in ['accepted', 'declined']
+          && incoming().fromUid == existing().fromUid
+          && incoming().toUid == existing().toUid
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+        allow delete: if isVerified() && isValidId(groupId) && isValidId(invId) && isGroupAdmin(groupId);
+      }
+
+      match /contributions/{contribId} {
+        allow get: if isSignedIn() && isValidId(groupId) && isValidId(contribId) && isGroupMember(groupId);
+        allow list: if isSignedIn() && isValidId(groupId) && isGroupMember(groupId) && resource.data.groupId == groupId;
+        allow create: if isVerified()
+          && isValidId(groupId)
+          && isValidId(contribId)
+          && isGroupMember(groupId)
+          && getGroupMemberRole(groupId) != 'viewer'
+          && incoming().keys().hasAll(['groupId', 'memberUid', 'memberName', 'kind', 'amount', 'note', 'date', 'status', 'createdAt'])
+          && incoming().keys().hasOnly(['groupId', 'memberUid', 'memberName', 'kind', 'amount', 'note', 'date', 'status', 'createdAt'])
+          && incoming().memberUid == request.auth.uid
+          && incoming().status == 'pending'
+          && isValidGroupContribution(incoming(), groupId)
+          && incoming().createdAt == request.time;
+        allow update: if isVerified()
+          && isValidId(groupId)
+          && isValidId(contribId)
+          && isGroupApprover(groupId)
+          && isValidGroupContribution(incoming(), groupId)
+          && incoming().memberUid == existing().memberUid
+          && incoming().amount == existing().amount
+          && incoming().kind == existing().kind
+          && incoming().date == existing().date
+          && incoming().createdAt == existing().createdAt
+          && incoming().reviewedBy == request.auth.uid
+          && incoming().reviewedAt == request.time
+          && (
+            (existing().status == 'pending' && incoming().status in ['approved', 'rejected']) ||
+            (existing().status == 'approved' && incoming().status == 'reversed')
+          )
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewedBy', 'reviewedAt']);
+        allow delete: if false;
+      }
+
+      match /audit_logs/{logId} {
+        allow get: if isSignedIn() && isValidId(groupId) && isValidId(logId) && isGroupMember(groupId);
+        allow list: if isSignedIn() && isValidId(groupId) && isGroupMember(groupId) && resource.data.groupId == groupId;
+        allow create: if isVerified()
+          && isValidId(groupId)
+          && isValidId(logId)
+          && isGroupMember(groupId)
+          && incoming().keys().hasAll(['groupId', 'actorUid', 'actorName', 'action', 'detail', 'createdAt'])
+          && incoming().keys().hasOnly(['groupId', 'actorUid', 'actorName', 'action', 'detail', 'createdAt'])
+          && incoming().actorUid == request.auth.uid
+          && isValidGroupAuditLog(incoming(), groupId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      // --- V4 Family Member Granular Sharing Permissions (Self-manage or Admin revoke-only) ---
+      match /member_permissions/{memberUid} {
+        allow get: if isSignedIn() && isValidId(groupId) && isValidId(memberUid) && (isGroupMember(groupId) || request.auth.uid == memberUid);
+        allow list: if isSignedIn() && isValidId(groupId) && isGroupMember(groupId) && resource.data.groupId == groupId;
+        allow create: if isVerified()
+          && isValidId(groupId)
+          && isValidId(memberUid)
+          && isGroupMember(groupId)
+          && incoming().keys().hasAll(['uid', 'groupId', 'privacyScope', 'canViewGoals', 'canViewContributions', 'canContribute', 'canViewDashboard', 'canComment', 'canReceiveNotifications', 'canExportReport', 'sharePersonalBalanceSummary', 'revokedAt', 'updatedAt'])
+          && incoming().keys().hasOnly(['uid', 'groupId', 'privacyScope', 'canViewGoals', 'canViewContributions', 'canContribute', 'canViewDashboard', 'canComment', 'canReceiveNotifications', 'canExportReport', 'sharePersonalBalanceSummary', 'revokedAt', 'updatedAt'])
+          && isValidFamilyPerms(incoming(), groupId, memberUid)
+          && incoming().updatedAt == request.time
+          && (
+            (memberUid == request.auth.uid && (incoming().revokedAt == null || incoming().revokedAt == request.time)) ||
+            (isGroupAdmin(groupId) && isRevokedFamilyPerms(incoming()))
+          );
+        allow update: if isVerified()
+          && isValidId(groupId)
+          && isValidId(memberUid)
+          && isGroupMember(groupId)
+          && isValidFamilyPerms(incoming(), groupId, memberUid)
+          && incoming().uid == existing().uid
+          && incoming().groupId == existing().groupId
+          && incoming().updatedAt == request.time
+          && (
+            (memberUid == request.auth.uid && (incoming().revokedAt == null || incoming().revokedAt == request.time)) ||
+            (isGroupAdmin(groupId) && isRevokedFamilyPerms(incoming()))
+          );
+        allow delete: if false;
+      }
+
+      // --- V4 Private Family Activity Feed ---
+      match /family_posts/{postId} {
+        allow get: if isSignedIn() && isValidId(groupId) && isValidId(postId) && isGroupMember(groupId);
+        allow list: if isSignedIn() && isValidId(groupId) && isGroupMember(groupId) && resource.data.groupId == groupId;
+        allow create: if isVerified()
+          && isValidId(groupId)
+          && isValidId(postId)
+          && isGroupMember(groupId)
+          && incoming().keys().hasAll(['groupId', 'authorUid', 'authorName', 'kind', 'content', 'likesCount', 'createdAt'])
+          && incoming().keys().hasOnly(['groupId', 'authorUid', 'authorName', 'kind', 'content', 'likesCount', 'createdAt'])
+          && incoming().authorUid == request.auth.uid
+          && incoming().likesCount == 0
+          && isValidFamilyPost(incoming(), groupId)
+          && incoming().createdAt == request.time;
+        allow update: if isVerified()
+          && isValidId(groupId)
+          && isValidId(postId)
+          && isGroupMember(groupId)
+          && isValidFamilyPost(incoming(), groupId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['likesCount'])
+          && incoming().likesCount == existing().likesCount + 1;
+        allow delete: if isVerified()
+          && isValidId(groupId)
+          && isValidId(postId)
+          && (existing().authorUid == request.auth.uid || isGroupAdmin(groupId));
+      }
+    }
+  }
+}
